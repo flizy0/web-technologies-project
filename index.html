@@ -1,242 +1,374 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <title>Document</title>
+    <meta name="description" content="Flexus is an independent bookshop and library with 50,000 titles, quiet reading rooms and a children's department.">
+    <title>Flexus — Independent bookshop &amp; library</title>
+    <link rel="stylesheet" href="./css/output.css">
 </head>
-<body   class="bg-slate-50 text-slate-800 font-sans antialiased" >
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex min-h-20 flex-wrap items-center justify-between gap-4">
+<body class="flex min-h-screen flex-col bg-stone-50 text-stone-800">
 
-        <a href="index.html" class="flex items-center space-x-2 md:space-x-3">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="sticky top-0 z-50 border-b border-stone-200 bg-white/95 backdrop-blur">
+    <div class="site-container flex min-h-20 flex-wrap items-center justify-between gap-4 py-3">
+
+        <a href="index.html" class="flex items-center gap-3" aria-label="Flexus — home">
             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-600">
-                <svg class="h-5 w-5" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="h-5 w-5" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.25m3-14.208A8.967 8.967 0 0118 3.75c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.25m0-14.208v14.25"/>
                 </svg>
             </span>
-            <span class="text-lg md:text-xl font-bold tracking-tight text-slate-900">Flexus</span>
+            <span class="font-serif text-xl font-semibold tracking-tight text-slate-900">Flexus</span>
         </a>
 
         <input type="checkbox" id="menu-toggle" class="peer hidden">
 
-        <label for="menu-toggle" class="ml-auto cursor-pointer p-1 md:hidden" aria-label="Open menu">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <label for="menu-toggle" class="ml-auto cursor-pointer rounded-lg p-2 text-slate-600 transition hover:bg-stone-100 md:hidden">
+            <span class="sr-only">Toggle navigation</span>
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
         </label>
 
-        <nav class="hidden w-full flex-col gap-4 peer-checked:flex md:flex md:w-auto md:flex-row md:items-center md:gap-6 lg:gap-8 text-sm font-medium text-slate-600 bg-stone-50 md:bg-transparent">
-            <a href="index.html" class="hover:text-blue-600 transition">Home</a>
-            <a href="catalog.html" class="hover:text-blue-600 transition">Catalog</a>
-            <a href="about_us.html" class="hover:text-blue-600 transition">About Us</a>
-            <a href="contacts.html" class="hover:text-blue-600 transition">Contacts</a>
-            <a href="basket.html" class="md:hidden text-amber-600 font-semibold" aria-current="page">Basket</a>
+        <nav aria-label="Main" class="hidden w-full flex-col gap-1 border-t border-stone-200 pt-3 peer-checked:flex md:flex md:w-auto md:flex-row md:items-center md:gap-2 md:border-0 md:pt-0">
+            <a href="index.html" class="nav-link nav-link-active" aria-current="page">Home</a>
+            <a href="catalog.html" class="nav-link">Catalog</a>
+            <a href="about_us.html" class="nav-link">About us</a>
+            <a href="contacts.html" class="nav-link">Contacts</a>
+            <a href="basket.html" class="nav-link md:hidden">Basket</a>
         </nav>
 
-        <a href="basket.html" class="hidden md:inline-block bg-amber-600 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-lg text-xs md:text-sm font-medium shadow-sm transition hover:bg-amber-700" aria-current="page">Basket</a>
+        <a href="basket.html" class="btn-primary hidden md:inline-flex">Basket</a>
 
     </div>
 </header>
-    <main>
-        <section class=" max-w-full mx-auto px-6 py-12 md:py-20 flex flex-col md:flex-row items-center gap-0 bg-stone-200 " >
-           <div class="flex-1 text-center md:text-left flex-col gap-10 ml-20">
-             <h1 class="text-6xl font-bold flex-2">Welcome to the Baroness</h1>
-            <p class="text-3xl flex-1 mt-8">May you find your book in our library</p>
-            <div class="flex-1 mt-10">
-            <button a href="catalog.html" class="border-4 border-black rounded-full bg-cyan-500 font-bold text-2xl px-2 py-2">See what we have </button>
-            <button a href="about_us.html" class="border-4 border-black rounded-full bg-green-500 font-bold text-2xl px-2 py-2">Why us?</button>
-            </div>
-           </div>
-            <div class="justify-center flex-1 mr-20" >
-            <img src="https://almatylibrary.kz/wp-content/uploads/2024/08/yes_6155.jpg">
-            </div>
-   
-            
-        <!-- Catalog Section -->
-<section class="max-w-7xl mx-auto px-4 py-16">
-    <div class="flex flex-col lg:flex-row gap-12 items-center">
-        
-        <!-- Левая колонка: Заголовок, описание и кнопка -->
-        <div class="flex-1 flex flex-col justify-between text-center lg:text-left">
+
+<main id="main" class="flex-1">
+
+    <!-- ============ Hero ============ -->
+    <section class="border-b border-stone-200 bg-gradient-to-b from-amber-50 via-stone-50 to-stone-50">
+        <div class="site-container grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
+
             <div>
-                <h2 class="text-4xl font-bold text-slate-900 mb-4">Our Catalog</h2>
-                <p class="text-slate-600 text-lg leading-relaxed mb-6">
-                    Explore our diverse collection. Find your favorite genres and discover captivating stories tailored to every reader.
+                <p class="eyebrow">Independent bookshop · Since 1954</p>
+                <h1 class="display-1 mt-4">May you find your book in our library.</h1>
+                <p class="mt-5 max-w-xl text-base leading-7 text-stone-600 sm:text-lg">
+                    Fifty thousand titles across classic, sci-fi, fantasy, romance and horror —
+                    plus quiet reading halls, a coffee corner and a children's department.
                 </p>
+
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="catalog.html" class="btn-primary">Browse the catalog</a>
+                    <a href="about_us.html" class="btn-outline">Why choose us?</a>
+                </div>
+
+                <dl class="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-stone-200 pt-6">
+                    <div>
+                        <dt class="text-xs uppercase tracking-wider text-stone-500">Titles</dt>
+                        <dd class="mt-1 font-serif text-2xl font-semibold text-slate-900">50k+</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs uppercase tracking-wider text-stone-500">Readers</dt>
+                        <dd class="mt-1 font-serif text-2xl font-semibold text-slate-900">12k</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs uppercase tracking-wider text-stone-500">Clubs</dt>
+                        <dd class="mt-1 font-serif text-2xl font-semibold text-slate-900">15+</dd>
+                    </div>
+                </dl>
             </div>
+
+            <div class="relative">
+                <img src="./library.jpg"
+                     alt="The reading hall of the Flexus library, with tall bookshelves and daylight coming through the windows"
+                     class="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl ring-1 ring-black/5">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============ Genres ============ -->
+    <section class="site-container py-14 sm:py-20">
+        <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-                <a href="catalog.html" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-semibold px-6 py-3 rounded-lg shadow-sm transition">
-                    View Full Catalog &rarr;
-                </a>
+                <p class="eyebrow">Browse</p>
+                <h2 class="display-2 mt-3">Shop by genre</h2>
             </div>
+            <a href="catalog.html" class="text-link text-sm">All 30 titles &rarr;</a>
         </div>
 
-        <!-- Правая колонка: Карточки с жанрами (с акцентом на жанр) -->
-        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-            
-            <!-- Карточка 1: Жанр в приоритете -->
-            <a href="catalog.html" class="group bg-white p-5 rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition">
-                <h3 class="text-xl font-bold text-amber-600 mb-1">Classic</h3>
-                <p class="text-xs text-stone-400 mb-3">Example: Don Quixote</p>
-                <div class="aspect-[16/9] w-full bg-stone-100 rounded-lg flex items-center justify-center overflow-hidden">
-                    <span class="text-stone-400 text-xs">Genre Image</span>
-                </div>
-            </a>
+        <ul class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            <li>
+                <a href="catalog.html" class="flex overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md">
+                    <img src="./covers/crime-and-punishment.jpg" alt=""
+                         class="h-28 w-20 shrink-0 object-cover">
+                    <span class="flex flex-col justify-center gap-1 px-4">
+                        <span class="font-serif text-base font-semibold text-slate-900">Classic</span>
+                        <span class="text-xs text-stone-500">6 titles</span>
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="flex overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md">
+                    <img src="./covers/dune.jpg" alt=""
+                         class="h-28 w-20 shrink-0 object-cover">
+                    <span class="flex flex-col justify-center gap-1 px-4">
+                        <span class="font-serif text-base font-semibold text-slate-900">Sci-Fi</span>
+                        <span class="text-xs text-stone-500">6 titles</span>
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="flex overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md">
+                    <img src="./covers/the-hobbit.jpg" alt=""
+                         class="h-28 w-20 shrink-0 object-cover">
+                    <span class="flex flex-col justify-center gap-1 px-4">
+                        <span class="font-serif text-base font-semibold text-slate-900">Fantasy</span>
+                        <span class="text-xs text-stone-500">6 titles</span>
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="flex overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md">
+                    <img src="./covers/pride-and-prejudice.jpg" alt=""
+                         class="h-28 w-20 shrink-0 object-cover">
+                    <span class="flex flex-col justify-center gap-1 px-4">
+                        <span class="font-serif text-base font-semibold text-slate-900">Romance</span>
+                        <span class="text-xs text-stone-500">6 titles</span>
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="flex overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md">
+                    <img src="./covers/dracula.jpg" alt=""
+                         class="h-28 w-20 shrink-0 object-cover">
+                    <span class="flex flex-col justify-center gap-1 px-4">
+                        <span class="font-serif text-base font-semibold text-slate-900">Horror</span>
+                        <span class="text-xs text-stone-500">6 titles</span>
+                    </span>
+                </a>
+            </li>
+        </ul>
+    </section>
 
-            <!-- Карточка 2 -->
-            <a href="catalog.html" class="group bg-white p-5 rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition">
-                <h3 class="text-xl font-bold text-amber-600 mb-1">Sci-Fi</h3>
-                <p class="text-xs text-stone-400 mb-3">Example: 1984</p>
-                <div class="aspect-[16/9] w-full bg-stone-100 rounded-lg flex items-center justify-center overflow-hidden">
-                    <span class="text-stone-400 text-xs">Genre Image</span>
+    <!-- ============ Bestsellers ============ -->
+    <section class="border-y border-stone-200 bg-white py-14 sm:py-20">
+        <div class="site-container">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p class="eyebrow">This month</p>
+                    <h2 class="display-2 mt-3">Bestsellers</h2>
                 </div>
-            </a>
+                <a href="catalog.html" class="text-link text-sm">See the whole catalog &rarr;</a>
+            </div>
 
-            <!-- Карточка 3 -->
-            <a href="catalog.html" class="group bg-white p-5 rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition">
-                <h3 class="text-xl font-bold text-amber-600 mb-1">Fantasy</h3>
-                <p class="text-xs text-stone-400 mb-3">Example: The Hobbit</p>
-                <div class="aspect-[16/9] w-full bg-stone-100 rounded-lg flex items-center justify-center overflow-hidden">
-                    <span class="text-stone-400 text-xs">Genre Image</span>
+            <ul class="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+
+                <li class="group flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md">
+                    <a href="catalog.html" class="block overflow-hidden bg-stone-100">
+                        <img src="./covers/the-hobbit.jpg" alt="Book cover: The Hobbit by J.R.R. Tolkien"
+                             class="aspect-[2/3] w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+                    </a>
+                    <div class="flex flex-1 flex-col p-4">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Fantasy</span>
+                        <h3 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">
+                            <a href="catalog.html" class="transition hover:text-amber-700">The Hobbit</a>
+                        </h3>
+                        <p class="text-xs text-stone-500">J.R.R. Tolkien</p>
+                        <div class="mt-auto flex items-center justify-between pt-4">
+                            <span class="font-semibold text-amber-700">$19.99</span>
+                            <a href="basket.html" class="btn-mini">Add</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="group flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md">
+                    <a href="catalog.html" class="block overflow-hidden bg-stone-100">
+                        <img src="./covers/dune.jpg" alt="Book cover: Dune by Frank Herbert"
+                             class="aspect-[2/3] w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+                    </a>
+                    <div class="flex flex-1 flex-col p-4">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Sci-Fi</span>
+                        <h3 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">
+                            <a href="catalog.html" class="transition hover:text-amber-700">Dune</a>
+                        </h3>
+                        <p class="text-xs text-stone-500">Frank Herbert</p>
+                        <div class="mt-auto flex items-center justify-between pt-4">
+                            <span class="font-semibold text-amber-700">$15.00</span>
+                            <a href="basket.html" class="btn-mini">Add</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="group flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md">
+                    <a href="catalog.html" class="block overflow-hidden bg-stone-100">
+                        <img src="./covers/1984.jpg" alt="Book cover: 1984 by George Orwell"
+                             class="aspect-[2/3] w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+                    </a>
+                    <div class="flex flex-1 flex-col p-4">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Sci-Fi</span>
+                        <h3 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">
+                            <a href="catalog.html" class="transition hover:text-amber-700">1984</a>
+                        </h3>
+                        <p class="text-xs text-stone-500">George Orwell</p>
+                        <div class="mt-auto flex items-center justify-between pt-4">
+                            <span class="font-semibold text-amber-700">$13.99</span>
+                            <a href="basket.html" class="btn-mini">Add</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="group flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md">
+                    <a href="catalog.html" class="block overflow-hidden bg-stone-100">
+                        <img src="./covers/sapiens.jpg" alt="Book cover: Sapiens by Yuval Noah Harari"
+                             class="aspect-[2/3] w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+                    </a>
+                    <div class="flex flex-1 flex-col p-4">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Non-fiction</span>
+                        <h3 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">
+                            <a href="catalog.html" class="transition hover:text-amber-700">Sapiens</a>
+                        </h3>
+                        <p class="text-xs text-stone-500">Yuval Noah Harari</p>
+                        <div class="mt-auto flex items-center justify-between pt-4">
+                            <span class="font-semibold text-amber-700">$14.99</span>
+                            <a href="basket.html" class="btn-mini">Add</a>
+                        </div>
+                    </div>
+                </li>
+
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============ Why us ============ -->
+    <section class="bg-slate-900 py-14 text-slate-300 sm:py-20">
+        <div class="site-container grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+
+            <div>
+                <p class="eyebrow-invert">Why us</p>
+                <h2 class="mt-3 font-serif text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                    A quiet place to read, study and borrow.
+                </h2>
+                <p class="mt-4 max-w-xl leading-7">
+                    We have built the right conditions for both study and leisure.
+                    Our archive covers a wide enough range of genres to satisfy any reader.
+                </p>
+                <a href="about_us.html" class="btn-primary mt-8">Learn more about us</a>
+            </div>
+
+            <ul class="space-y-4">
+                <li class="flex gap-4 rounded-xl border border-white/10 bg-white/5 p-5">
+                    <img src="./photos/library-shelves.jpg" alt=""
+                         class="h-14 w-14 shrink-0 rounded-lg object-cover">
+                    <div>
+                        <h3 class="font-semibold text-white">50,000 titles on the shelf</h3>
+                        <p class="mt-1 text-sm leading-6">From the classics to new releases, plus a fully digitised archive.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4 rounded-xl border border-white/10 bg-white/5 p-5">
+                    <img src="./photos/coffee-corner.jpg" alt=""
+                         class="h-14 w-14 shrink-0 rounded-lg object-cover">
+                    <div>
+                        <h3 class="font-semibold text-white">Quiet rooms &amp; a coffee corner</h3>
+                        <p class="mt-1 text-sm leading-6">Free study spaces for students, with comfortable seating and Wi-Fi.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4 rounded-xl border border-white/10 bg-white/5 p-5">
+                    <img src="./photos/childrens-department.jpg" alt=""
+                         class="h-14 w-14 shrink-0 rounded-lg object-cover">
+                    <div>
+                        <h3 class="font-semibold text-white">Children's department</h3>
+                        <p class="mt-1 text-sm leading-6">Educational books and a safe, quiet space for the youngest readers.</p>
+                    </div>
+                </li>
+            </ul>
+
+        </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="site-container py-14 sm:py-20">
+        <div class="overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 px-6 py-10 text-center sm:px-12 sm:py-14">
+            <h2 class="display-2">Still looking for a title?</h2>
+            <p class="mx-auto mt-3 max-w-2xl leading-7 text-stone-600">
+                Ask our librarians — we order new titles every week and can reserve anything
+                from the archive for you.
+            </p>
+            <div class="mt-7 flex flex-wrap justify-center gap-3">
+                <a href="contacts.html" class="btn-primary">Get in touch</a>
+                <a href="catalog.html" class="btn-outline">Browse books</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="mt-auto bg-slate-900 text-slate-400">
+    <div class="site-container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
+
+        <div class="sm:col-span-2 lg:col-span-1">
+            <a href="index.html" class="flex items-center gap-3" aria-label="Flexus — home">
+                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-600">
+                    <svg class="h-5 w-5" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.25m3-14.208A8.967 8.967 0 0118 3.75c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.25m0-14.208v14.25"/>
+                    </svg>
+                </span>
+                <span class="font-serif text-lg font-semibold text-white">Flexus</span>
+            </a>
+            <p class="mt-4 max-w-xs text-sm leading-6">
+                An independent bookshop and library — the cultural centre of your city since 1954.
+            </p>
+        </div>
+
+        <nav aria-label="Footer">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-white">Explore</h2>
+            <ul class="mt-4 space-y-2.5 text-sm">
+                <li><a href="index.html" class="transition hover:text-amber-400">Home</a></li>
+                <li><a href="catalog.html" class="transition hover:text-amber-400">Catalog</a></li>
+                <li><a href="about_us.html" class="transition hover:text-amber-400">About us</a></li>
+                <li><a href="contacts.html" class="transition hover:text-amber-400">Contacts</a></li>
+                <li><a href="basket.html" class="transition hover:text-amber-400">Shopping basket</a></li>
+            </ul>
+        </nav>
+
+        <div>
+            <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-white">Opening hours</h2>
+            <dl class="mt-4 space-y-2 text-sm">
+                <div class="flex justify-between gap-4">
+                    <dt>Monday</dt>
+                    <dd class="text-slate-300">Closed</dd>
                 </div>
-            </a>
-
-            <!-- Карточка 4 -->
-            <a href="catalog.html" class="group bg-white p-5 rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition">
-                <h3 class="text-xl font-bold text-amber-600 mb-1">Romance</h3>
-                <p class="text-xs text-stone-400 mb-3">Example: The Notebook</p>
-                <div class="aspect-[16/9] w-full bg-stone-100 rounded-lg flex items-center justify-center overflow-hidden">
-                    <span class="text-stone-400 text-xs">Genre Image</span>
+                <div class="flex justify-between gap-4">
+                    <dt>Tue – Fri</dt>
+                    <dd class="text-slate-300">10:00 – 20:00</dd>
                 </div>
-            </a>
+                <div class="flex justify-between gap-4">
+                    <dt>Sat – Sun</dt>
+                    <dd class="text-slate-300">11:00 – 18:00</dd>
+                </div>
+            </dl>
+        </div>
 
+        <div>
+            <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-white">Contacts</h2>
+            <address class="mt-4 space-y-2 text-sm not-italic">
+                <p class="leading-6">3828 Piermont Dr NE,<br>Albuquerque, NM 87111, USA</p>
+                <p><a href="tel:+15550179" class="transition hover:text-amber-400">555-0179</a></p>
+                <p><a href="mailto:fol@fol.kz" class="transition hover:text-amber-400">fol@fol.kz</a></p>
+            </address>
         </div>
 
     </div>
-</section>
 
-        <section class=" bg-stone-200 max-w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-12">
-            <div  class=" flex-1 text-center md:text-left mt-5">
-            <h2 class="text-5xl font-bold flex-2">Why us?</h2>
-            <p class="text-3xl flex-1 mt-8">We ensure good conditions for leisure and study.Additionally our archives cover a sufficent range of genres to satisfy any customer </p>
-            <a href = "about_us.html" class="bg-blue-400 text-white rounded-lg font-bold px-6 py-3 inline-block mt-5">Learn more</a>
-            </div>
-            <arcticle  class="flex-1 grid grid-cols-2 gap-4 w-full mt-10">
-            <div class="bg-white p-6 rounded-2xl shadow-sm text-center border border-stone-100">   <h4 class="text-3xl font-bold text-amber-600">50k+</h4> <p class="text-slate-600 mt-1 text-sm font-medium">Books in catalog</p>   </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm text-center border border-stone-100">   <h4 class="text-3xl font-bold text-amber-600">12k</h4> <p class="text-slate-600 mt-1 text-sm font-medium">Readers</p>   </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm text-center border border-stone-100">   <h4 class="text-3xl font-bold text-amber-600">15+</h4> <p class="text-slate-600 mt-1 text-sm font-medium">Clubs</p>   </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm text-center border border-stone-100">   <h4 class="text-3xl font-bold text-amber-600">1954</h4> <p class="text-slate-600 mt-1 text-sm font-medium">Founded</p>   </div>
-           </arcticle>
+    <div class="border-t border-white/10">
+        <div class="site-container flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+            <p>&copy; 1954&ndash;2025 Flexus. All rights reserved.</p>
+            <p>Built with HTML &amp; Tailwind CSS.</p>
+        </div>
+    </div>
+</footer>
 
-        </section>
-
-        <section class="max-w-full mx-auto px-6 py-12 md:py-20 bg-stone-200">
-            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 items-start">
-                <h3 class="mb-2 text-lg font-semibold text-slate-800">
-                    Send an Inquiry
-                </h3>
-                <p class="mb-5 text-sm leading-6 text-slate-500">
-                    Заполните поля ниже, и мы сможем связаться с вами.
-                </p>
-                <form id="feedback" action="#" method="post" class="space-y-5">
-                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                        <div>
-                            <label for="first_name"
-                                   class="mb-2 block text-sm font-medium text-slate-700">
-                                Name
-                            </label>
-                            <input
-                                type="text"
-                                id="first_name"
-                                name="first_name"
-                                autocomplete="name"
-                                placeholder="Your name"
-                                required
-                                class="w-full rounded-lg border border-stone-300 bg-stone-100 px-4 py-3 text-sm text-slate-900 placeholder:text-stone-400 focus:border-amber-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200">
-                        </div>
-                        <div>
-                            <label for="email"
-                                   class="mb-2 block text-sm font-medium text-slate-700">
-                                E-mail
-                            </label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                autocomplete="email"
-                                placeholder="you@fol.kz"
-                                required
-                                class="w-full rounded-lg border border-stone-300 bg-stone-100 px-4 py-3 text-sm text-slate-900 placeholder:text-stone-400 focus:border-amber-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200">
-                        </div>
-                    </div>
-                    <div>
-                        <label for="title"
-                               class="mb-2 block text-sm font-medium text-slate-700">
-                            Subject
-                        </label>
-                        <input
-                            type="text"
-                            id="title"
-                            name="title"
-                            placeholder="What is your question about?"
-                            required
-                            class="w-full rounded-lg border border-stone-300 bg-stone-100 px-4 py-3 text-sm text-slate-900 placeholder:text-stone-400 focus:border-amber-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200">
-                    </div>
-                    <div>
-                        <label for="comment"
-                               class="mb-2 block text-sm font-medium text-slate-700">
-                            Message
-                        </label>
-                        <textarea
-                            id="comment"
-                            name="comment"
-                            rows="5"
-                            placeholder="Write your message here..."
-                            required
-                            class="w-full resize-y rounded-lg border border-stone-300 bg-stone-100 px-4 py-3 text-sm text-slate-900 placeholder:text-stone-400 focus:border-amber-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200">
-                        </textarea>
-                    </div>
-                    <div class="pt-1">
-                        <button
-                            type="submit"
-                            name="submit_form"
-                            class="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2">
-                            Send an inquiry
-                            <span aria-hidden="true">→</span>
-                        </button>
-                         <div class="w-full lg:flex-[1]">
-
-                    <h4 class="font-semibold text-slate-800">
-                        Our Address
-                    </h4>
-                    <p class="mt-2 text-sm leading-6 text-slate-600">
-                        3828 Piermont Dr NE,
-                        Albuquerque, NM 87111, USA
-                    </p>
-                    <p class="mt-2 text-sm text-slate-600">
-                        Phone:
-                        <a href="tel:+15550179"
-                           class="text-amber-700 hover:underline">
-                            555-0179
-                        </a>
-                    </p>
-                    <p class="mt-1 text-sm text-slate-600">
-                        E-mail:
-                        <a href="mailto:fol@fol.kz"
-                           class="text-amber-700 hover:underline">
-                            fol@fol.kz
-                        </a>
-                    </p>
-                </div>
-        </section>
-   
-
-
-    </main>
-    <footer>
-
-    </footer>
 </body>
 </html>

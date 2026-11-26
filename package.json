@@ -4,6 +4,8 @@
   "description": "HIIIIIIIIIIIIIIIIIIIIII!",
   "main": "index.js",
   "scripts": {
+    "build": "tailwindcss -i ./css/input.css -o ./css/output.css",
+    "watch": "tailwindcss -i ./css/input.css -o ./css/output.css --watch",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

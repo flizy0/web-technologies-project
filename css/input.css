@@ -1,2 +1,109 @@
-@import "tailwindcss";
-@source "../";
+/* ============================================================
+   Flexus — shared stylesheet
+   Tailwind CSS v4 source file.
+   Build:  npm run build   (or  npm run dev  to watch)
+   Output: css/output.css  — linked by every page.
+   ============================================================ */
+
+@import "tailwindcss" source(none);
+
+/* Only the HTML files in the project root are scanned for classes. */
+@source "../*.html";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    ui-serif, serif;
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+
+  ::selection {
+    @apply bg-amber-200 text-amber-950;
+  }
+}
+
+@layer components {
+  /* ---------- Layout ---------- */
+  .site-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ---------- Type ---------- */
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-amber-700;
+  }
+
+  .eyebrow-invert {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-amber-400;
+  }
+
+  .display-1 {
+    @apply font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl;
+  }
+
+  .display-2 {
+    @apply font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl;
+  }
+
+  .page-title {
+    @apply font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl;
+  }
+
+  .text-link {
+    @apply font-semibold text-amber-700 transition hover:text-amber-800 hover:underline;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-amber-400 hover:text-amber-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2;
+  }
+
+  .btn-mini {
+    @apply inline-flex items-center justify-center rounded-md border border-amber-600 px-3 py-1 text-xs font-semibold text-amber-700 transition hover:bg-amber-600 hover:text-white;
+  }
+
+  /* ---------- Surfaces ---------- */
+  .card {
+    @apply rounded-xl border border-stone-200 bg-white shadow-sm;
+  }
+
+  .card-hover {
+    @apply transition hover:border-amber-300 hover:shadow-md;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-700;
+  }
+
+  /* ---------- Navigation ---------- */
+  .nav-link {
+    @apply rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-stone-100 hover:text-amber-700;
+  }
+
+  .nav-link-active {
+    @apply bg-amber-50 text-amber-700;
+  }
+
+  /* ---------- Forms ---------- */
+  .field-label {
+    @apply mb-2 block text-sm font-medium text-slate-700;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-stone-300 bg-stone-100 px-4 py-3 text-sm text-slate-900 transition placeholder:text-stone-400 focus:border-amber-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200;
+  }
+
+  /* ---------- Accessibility ---------- */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-amber-700 focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-500;
+  }
+}

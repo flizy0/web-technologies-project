@@ -1,384 +1,310 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact the Flexus library — administration, reader support, our address and an inquiry form.">
     <title>Contacts — Flexus</title>
-    <script src="js/tailwind.js"></script>
+    <link rel="stylesheet" href="./css/output.css">
 </head>
 <body class="flex min-h-screen flex-col bg-stone-50 text-stone-800">
-<header class="bg-white shadow-sm sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex min-h-20 flex-wrap items-center justify-between gap-4">
 
-        <a href="index.html" class="flex items-center space-x-2 md:space-x-3">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="sticky top-0 z-50 border-b border-stone-200 bg-white/95 backdrop-blur">
+    <div class="site-container flex min-h-20 flex-wrap items-center justify-between gap-4 py-3">
+
+        <a href="index.html" class="flex items-center gap-3" aria-label="Flexus — home">
             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-600">
-                <svg class="h-5 w-5" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="h-5 w-5" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.25m3-14.208A8.967 8.967 0 0118 3.75c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.25m0-14.208v14.25"/>
                 </svg>
             </span>
-            <span class="text-lg md:text-xl font-bold tracking-tight text-slate-900">Flexus</span>
+            <span class="font-serif text-xl font-semibold tracking-tight text-slate-900">Flexus</span>
         </a>
 
         <input type="checkbox" id="menu-toggle" class="peer hidden">
 
-        <label for="menu-toggle" class="ml-auto cursor-pointer p-1 md:hidden" aria-label="Open menu">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <label for="menu-toggle" class="ml-auto cursor-pointer rounded-lg p-2 text-slate-600 transition hover:bg-stone-100 md:hidden">
+            <span class="sr-only">Toggle navigation</span>
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
         </label>
 
-        <nav class="hidden w-full flex-col gap-4 peer-checked:flex md:flex md:w-auto md:flex-row md:items-center md:gap-6 lg:gap-8 text-sm font-medium text-slate-600 bg-stone-50 md:bg-transparent">
-            <a href="index.html" class="hover:text-blue-600 transition">Home</a>
-            <a href="catalog.html" class="hover:text-blue-600 transition">Catalog</a>
-            <a href="about_us.html" class="hover:text-blue-600 transition">About Us</a>
-            <a href="contacts.html" class="hover:text-blue-600 transition">Contacts</a>
-            <a href="basket.html" class="md:hidden text-amber-600 font-semibold" aria-current="page">Basket</a>
+        <nav aria-label="Main" class="hidden w-full flex-col gap-1 border-t border-stone-200 pt-3 peer-checked:flex md:flex md:w-auto md:flex-row md:items-center md:gap-2 md:border-0 md:pt-0">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="catalog.html" class="nav-link">Catalog</a>
+            <a href="about_us.html" class="nav-link">About us</a>
+            <a href="contacts.html" class="nav-link nav-link-active" aria-current="page">Contacts</a>
+            <a href="basket.html" class="nav-link md:hidden">Basket</a>
         </nav>
 
-        <a href="basket.html" class="hidden md:inline-block bg-amber-600 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-lg text-xs md:text-sm font-medium shadow-sm transition hover:bg-amber-700" aria-current="page">Basket</a>
+        <a href="basket.html" class="btn-primary hidden md:inline-flex">Basket</a>
 
     </div>
 </header>
-<main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
-    <h1 class="text-3xl font-bold">Contacts</h1>
 
-    <p class="mt-2 text-sm text-slate-500">
-        Get in touch with our library team.
-    </p>
+<main id="main" class="flex-1">
 
-
-
-    <section class="mt-6 rounded-2xl border border-stone-200 bg-stone-200 p-5 shadow-sm sm:p-6">
-
-
-        <h2 class="text-xl font-semibold text-slate-900">
-            Library Administration
-        </h2>
-
-        <div class="mt-4">
-            <h3 class="font-medium text-slate-800">
-                John Doe
-            </h3>
-            <p class="text-sm text-stone-500">
-                Library Director
+    <!-- ============ Page header ============ -->
+    <section class="border-b border-stone-200 bg-white">
+        <div class="site-container py-10 sm:py-14">
+            <p class="eyebrow">Contacts</p>
+            <h1 class="page-title mt-3">Get in touch with our team</h1>
+            <p class="mt-3 max-w-2xl text-base leading-7 text-stone-600">
+                Write to us about a reservation, a reading club or anything else —
+                we answer within one working day.
             </p>
         </div>
-        <ul class="mt-4 space-y-2 text-sm text-slate-700">
-            <li>
-                <strong>Phone:</strong>
-                <a href="tel:+15550101001"
-                   class="ml-1 text-amber-700 hover:text-amber-800">
-                    +1 (555) 010-1001
-                </a>
-            </li>
-            <li>
-                <strong>E-mail:</strong>
-                <a href="mailto:director@fol.kz"
-                   class="ml-1 text-amber-700 hover:text-amber-800">
-                    director@fol.kz
-                </a>
-            </li>
-            <li>
-                <strong>Office hours:</strong>
-                Monday–Friday, 10:00–17:00
-            </li>
-        </ul>
-
-        <div class="mt-4">
-            <h3 class="font-medium text-slate-800">
-                Miss Shelly
-            </h3>
-            <p class="text-sm text-stone-500">
-                Associate Library Director
-            </p>
-        </div>
-        <ul class="mt-4 space-y-2 text-sm text-slate-700">
-            <li>
-                <strong>Phone:</strong>
-                <a href="tel:+15550101001"
-                   class="ml-1 text-amber-700 hover:text-amber-800">
-                    +3 (044) 112-0230
-                </a>
-            </li>
-            <li>
-                <strong>E-mail:</strong>
-                <a href="mailto:director@fol.kz"
-                   class="ml-1 text-amber-700 hover:text-amber-800">
-                    msshelly@fol.kz
-                </a>
-            </li>
-            <li>
-                <strong>Office hours:</strong>
-                Monday–Friday, 10:00–17:00
-            </li>
-        </ul>
-
     </section>
 
+    <!-- ============ People ============ -->
+    <section class="site-container py-10 sm:py-14">
+        <h2 class="display-2">Library staff</h2>
 
-    <section class="mt-4 rounded-2xl border border-stone-200 bg-stone-200 p-5 shadow-sm sm:p-6">
-        <h2 class="text-xl font-semibold text-slate-900">
-            Reader Support
-        </h2>
-        <div class="mt-4">
-            <h3 class="font-medium text-slate-800">
-                Jamie Taylor
-            </h3>
-            <p class="text-sm text-stone-500">
-                Reader Services Specialist
-            </p>
-        </div>
-        <ul class="mt-4 space-y-2 text-sm text-slate-700">
-            <li>
-                <strong>Phone:</strong>
-                <a href="tel:+15550101002"
-                   class="ml-1 text-amber-700 hover:text-amber-800">
-                    +1 (555) 010-1002
-                </a>
+        <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+            <li class="card card-hover flex flex-col p-5">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-amber-100 font-serif text-sm font-semibold text-amber-800" aria-hidden="true">JD</span>
+                <h3 class="mt-4 font-serif text-base font-semibold text-slate-900">John Doe</h3>
+                <p class="text-xs text-stone-500">Library Director</p>
+                <dl class="mt-4 space-y-2 border-t border-stone-100 pt-4 text-sm">
+                    <div>
+                        <dt class="text-xs text-stone-500">Phone</dt>
+                        <dd><a href="tel:+15550101001" class="font-medium text-amber-700 hover:underline">+1 (555) 010-1001</a></dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-stone-500">E-mail</dt>
+                        <dd><a href="mailto:director@fol.kz" class="font-medium text-amber-700 hover:underline">director@fol.kz</a></dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-stone-500">Office hours</dt>
+                        <dd class="text-stone-700">Mon&ndash;Fri, 10:00&ndash;17:00</dd>
+                    </div>
+                </dl>
             </li>
-            <li>
-                <strong>E-mail:</strong>
-                <a href="mailto:readers@fol.kz"
-                   class="ml-1 text-amber-700 hover:text-amber-800">
-                    readers@fol.kz
-                </a>
+
+            <li class="card card-hover flex flex-col p-5">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-amber-100 font-serif text-sm font-semibold text-amber-800" aria-hidden="true">MS</span>
+                <h3 class="mt-4 font-serif text-base font-semibold text-slate-900">Miss Shelly</h3>
+                <p class="text-xs text-stone-500">Associate Library Director</p>
+                <dl class="mt-4 space-y-2 border-t border-stone-100 pt-4 text-sm">
+                    <div>
+                        <dt class="text-xs text-stone-500">Phone</dt>
+                        <dd><a href="tel:+30441120230" class="font-medium text-amber-700 hover:underline">+3 (044) 112-0230</a></dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-stone-500">E-mail</dt>
+                        <dd><a href="mailto:msshelly@fol.kz" class="font-medium text-amber-700 hover:underline">msshelly@fol.kz</a></dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-stone-500">Office hours</dt>
+                        <dd class="text-stone-700">Mon&ndash;Fri, 10:00&ndash;17:00</dd>
+                    </div>
+                </dl>
             </li>
-            <li>
-                <strong>Office hours:</strong>
-                Tuesday–Saturday, 11:00–18:00
+
+            <li class="card card-hover flex flex-col p-5">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-amber-100 font-serif text-sm font-semibold text-amber-800" aria-hidden="true">JT</span>
+                <h3 class="mt-4 font-serif text-base font-semibold text-slate-900">Jamie Taylor</h3>
+                <p class="text-xs text-stone-500">Reader Services Specialist</p>
+                <dl class="mt-4 space-y-2 border-t border-stone-100 pt-4 text-sm">
+                    <div>
+                        <dt class="text-xs text-stone-500">Phone</dt>
+                        <dd><a href="tel:+15550101002" class="font-medium text-amber-700 hover:underline">+1 (555) 010-1002</a></dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-stone-500">E-mail</dt>
+                        <dd><a href="mailto:readers@fol.kz" class="font-medium text-amber-700 hover:underline">readers@fol.kz</a></dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-stone-500">Office hours</dt>
+                        <dd class="text-stone-700">Tue&ndash;Sat, 11:00&ndash;18:00</dd>
+                    </div>
+                </dl>
             </li>
+
+            <li class="card card-hover flex flex-col p-5">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-amber-100 font-serif text-sm font-semibold text-amber-800" aria-hidden="true">ME</span>
+                <h3 class="mt-4 font-serif text-base font-semibold text-slate-900">Michael Ehrmantraut</h3>
+                <p class="text-xs text-stone-500">Head of the Security Service</p>
+                <dl class="mt-4 space-y-2 border-t border-stone-100 pt-4 text-sm">
+                    <div>
+                        <dt class="text-xs text-stone-500">Phone</dt>
+                        <dd><a href="tel:+15550101003" class="font-medium text-amber-700 hover:underline">+1 (555) 010-1003</a></dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-stone-500">E-mail</dt>
+                        <dd><a href="mailto:security@fol.kz" class="font-medium text-amber-700 hover:underline">security@fol.kz</a></dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-stone-500">Office hours</dt>
+                        <dd class="text-stone-700">Tue&ndash;Sat, 11:00&ndash;18:00</dd>
+                    </div>
+                </dl>
+            </li>
+
         </ul>
     </section>
 
-    <section class="mt-4 rounded-2xl border border-stone-200 bg-stone-200 p-5 shadow-sm sm:p-6">
-        <h2 class="text-xl font-semibold text-slate-900">
-            Security Service
-        </h2>
-        <div class="mt-4">
-            <h3 class="font-medium text-slate-800">
-                Michael Ehrmantraut
-            </h3>
-            <p class="text-sm text-stone-500">
-                Head of the Security Service
-            </p>
-        </div>
-        <ul class="mt-4 space-y-2 text-sm text-slate-700">
-            <li>
-                <strong>Phone:</strong>
-                <a href="tel:+15550101002"
-                   class="ml-1 text-amber-700 hover:text-amber-800">
-                    +1 (555) 010-1002
-                </a>
-            </li>
-            <li>
-                <strong>E-mail:</strong>
-                <a href="mailto:readers@fol.kz"
-                   class="ml-1 text-amber-700 hover:text-amber-800">
-                    readers@fol.kz
-                </a>
-            </li>
-            <li>
-                <strong>Office hours:</strong>
-                Tuesday–Saturday, 11:00–18:00
-            </li>
-        </ul>
-    </section>
+    <!-- ============ Map + form ============ -->
+    <section class="site-container pb-14 sm:pb-20">
+        <div class="grid gap-6 lg:grid-cols-2 lg:gap-10">
 
-
-
-    <section class="mt-8 rounded-2xl border border-stone-200 bg-stone-200 p-5 shadow-sm sm:p-6 lg:p-8">
-        <h2 class="text-2xl font-bold text-slate-900">
-            Contact Us
-        </h2>
-        <p class="mt-3 max-w-3xl text-sm leading-6 text-slate-600 sm:text-base">
-            Would you like to ask a question or contact us?
-            Write us a message and specify your contact email address.
-        </p>
-
-
-        <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
-
-
-            <div class="min-w-0">
-
-                <h3 class="mb-3 text-lg font-semibold text-slate-800">
-                    Find Us
-                </h3>
-                <div class="w-full overflow-hidden rounded-xl border border-stone-200">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d288.43085591016177!2d-106.53660995729449!3d35.126119229044036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87227557938908eb%3A0x723dd3cf63dbb051!2zMzgyOCBQaWVybW9udCBEciBORSwgQWxidXF1ZXJxdWUsIE5NIDg3MTExLCDQodCo0JA!5e0!3m2!1sru!2skz!4v1791832322395!5m2!1sru!2skz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                        title="Library location on Google Maps"
-                        class="block aspect-square w-full"
-                        style="border: 0;"
-                        allowfullscreen
-                        loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin">
-                    </iframe>
-                </div>
-
-                <div class="mt-4 rounded-xl bg-stone-100 shadow-sm p-4">
-
-                    <h4 class="font-semibold text-slate-800">
-                        Our Address
-                    </h4>
-
-                    <p class="mt-2 text-sm leading-6 text-slate-600">
-                        3828 Piermont Dr NE,
-                        Albuquerque, NM 87111, USA
-                    </p>
-
-                    <p class="mt-2 text-sm text-slate-600">
-                        Phone:
-                        <a href="tel:+15550179"
-                           class="text-amber-700 hover:underline">
-                            555-0179
-                        </a>
-                    </p>
-
-                    <p class="mt-1 text-sm text-slate-600">
-                        E-mail:
-                        <a href="mailto:fol@fol.kz"
-                           class="text-amber-700 hover:underline">
-                            fol@fol.kz
-                        </a>
-                    </p>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="min-w-0">
-
-                <h3 class="mb-2 text-lg font-semibold text-slate-800">
-                    Send an Inquiry
-                </h3>
-
-                <p class="mb-5 text-sm leading-6 text-slate-500">
-                    Please fill out the fields below and we will contact you.
+            <!-- Map -->
+            <div>
+                <h2 class="display-2">Find us</h2>
+                <p class="mt-2 text-sm text-stone-600">
+                    Five minutes from the central metro station, next to the city park.
                 </p>
 
+                <div class="mt-5 overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d288.43085591016177!2d-106.53660995729449!3d35.126119229044036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87227557938908eb%3A0x723dd3cf63dbb051!2zMzgyOCBQaWVybW9udCBEciBORSwgQWxidXF1ZXJxdWUsIE5NIDg3MTExLCDQodCo0JA!5e0!3m2!1sru!2skz!4v1791832322395!5m2!1sru!2skz"
+                        title="Flexus library location on Google Maps"
+                        class="block aspect-[4/3] w-full border-0"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+                <p class="mt-2 text-xs text-stone-500">
+                    Map not loading?
+                    <a href="https://maps.google.com/?q=3828+Piermont+Dr+NE,+Albuquerque,+NM+87111,+USA"
+                       class="font-medium text-amber-700 hover:underline">Open it in Google Maps</a>.
+                </p>
 
-                <form id="feedback" action="#" method="post" class="space-y-5">
+                <div class="card mt-4 p-5">
+                    <h3 class="font-serif text-base font-semibold text-slate-900">Our address</h3>
+                    <address class="mt-3 space-y-2 text-sm not-italic leading-6 text-stone-600">
+                        <p>3828 Piermont Dr NE,<br>Albuquerque, NM 87111, USA</p>
+                        <p>
+                            Phone:
+                            <a href="tel:+15550179" class="font-medium text-amber-700 hover:underline">555-0179</a>
+                        </p>
+                        <p>
+                            E-mail:
+                            <a href="mailto:fol@fol.kz" class="font-medium text-amber-700 hover:underline">fol@fol.kz</a>
+                        </p>
+                    </address>
+                </div>
+            </div>
 
+            <!-- Form -->
+            <div>
+                <h2 class="display-2">Send an inquiry</h2>
+                <p class="mt-2 text-sm text-stone-600">
+                    Fill in the fields below and we will get back to you.
+                </p>
+
+                <form id="feedback" action="#" method="post" class="card mt-5 space-y-5 p-5 sm:p-6">
 
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-
                         <div>
-                            <label for="first_name"
-                                   class="mb-2 block text-sm font-medium text-slate-700">
-                                Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="first_name"
-                                name="first_name"
-                                autocomplete="name"
-                                placeholder="Your name"
-                                required
-                                class="w-full rounded-lg border border-stone-300 bg-stone-100 px-4 py-3 text-sm text-slate-900 placeholder:text-stone-400 focus:border-amber-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200">
+                            <label for="first_name" class="field-label">Name</label>
+                            <input type="text" id="first_name" name="first_name"
+                                   autocomplete="name" placeholder="Your name" required class="field">
                         </div>
-
-
                         <div>
-                            <label for="email"
-                                   class="mb-2 block text-sm font-medium text-slate-700">
-                                E-mail
-                            </label>
-
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                autocomplete="email"
-                                placeholder="you@fol.kz"
-                                required
-                                class="w-full rounded-lg border border-stone-300 bg-stone-100 px-4 py-3 text-sm text-slate-900 placeholder:text-stone-400 focus:border-amber-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200">
+                            <label for="email" class="field-label">E-mail</label>
+                            <input type="email" id="email" name="email"
+                                   autocomplete="email" placeholder="you@fol.kz" required class="field">
                         </div>
-
                     </div>
-
 
                     <div>
-                        <label for="title"
-                               class="mb-2 block text-sm font-medium text-slate-700">
-                            Subject
-                        </label>
-
-                        <input
-                            type="text"
-                            id="title"
-                            name="title"
-                            placeholder="What is your question about?"
-                            required
-                            class="w-full rounded-lg border border-stone-300 bg-stone-100 px-4 py-3 text-sm text-slate-900 placeholder:text-stone-400 focus:border-amber-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200">
+                        <label for="title" class="field-label">Subject</label>
+                        <input type="text" id="title" name="title"
+                               placeholder="What is your question about?" required class="field">
                     </div>
-
 
                     <div>
-                        <label for="comment"
-                               class="mb-2 block text-sm font-medium text-slate-700">
-                            Message
-                        </label>
-
-                        <textarea
-                            id="comment"
-                            name="comment"
-                            rows="5"
-                            placeholder="Write your message here..."
-                            required
-                            class="w-full resize-y rounded-lg border border-stone-300 bg-stone-100 px-4 py-3 text-sm text-slate-900 placeholder:text-stone-400 focus:border-amber-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200">
-                        </textarea>
+                        <label for="comment" class="field-label">Message</label>
+                        <textarea id="comment" name="comment" rows="6"
+                                  placeholder="Write your message here..." required
+                                  class="field resize-y"></textarea>
                     </div>
 
-
-                    <div class="pt-1">
-
-                        <button
-                            type="submit"
-                            name="submit_form"
-                            class="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2">
-
+                    <div class="flex flex-wrap items-center gap-3 border-t border-stone-100 pt-5">
+                        <button type="submit" name="submit_form" class="btn-primary">
                             Send an inquiry
-
                             <span aria-hidden="true">&rarr;</span>
-
                         </button>
-
+                        <p class="text-xs text-stone-500">We never share your e-mail.</p>
                     </div>
 
                 </form>
-
             </div>
 
         </div>
-
     </section>
 
 </main>
-<footer class="mt-auto bg-slate-900 text-slate-400 py-10 md:py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-                <div class="text-white font-bold text-base md:text-lg mb-2 md:mb-3 flex items-center space-x-2">
-                    <span>📚</span> <span>Library</span>
-                </div>
-                <p class="text-xs md:text-sm">Cultural center of your city.</p>
-            </div>
-            <div>
-                <h4 class="text-white font-semibold mb-2 md:mb-3 text-xs md:text-sm uppercase tracking-wider">Opening Hours</h4>
-                <p class="text-xs md:text-sm mb-1">Tue – Fri: 10:00 – 20:00</p>
-                <p class="text-xs md:text-sm">Sat – Sun: 11:00 – 18:00</p>
-            </div>
-            <div>
-                <h4 class="text-white font-semibold mb-2 md:mb-3 text-xs md:text-sm uppercase tracking-wider">Contacts</h4>
-                <p class="text-xs md:text-sm mb-1">Adress: 3828 Piermont Dr NE,
-                        Albuquerque, NM 87111, USA</p>
-                <p class="text-xs md:text-sm">Phone: 555-0179</p>
-                <p class="text-xs md:text-sm">e-mail: fol@fol.kz</p>
-            </div>
+
+<footer class="mt-auto bg-slate-900 text-slate-400">
+    <div class="site-container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
+
+        <div class="sm:col-span-2 lg:col-span-1">
+            <a href="index.html" class="flex items-center gap-3" aria-label="Flexus — home">
+                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-600">
+                    <svg class="h-5 w-5" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.25m3-14.208A8.967 8.967 0 0118 3.75c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.25m0-14.208v14.25"/>
+                    </svg>
+                </span>
+                <span class="font-serif text-lg font-semibold text-white">Flexus</span>
+            </a>
+            <p class="mt-4 max-w-xs text-sm leading-6">
+                An independent bookshop and library — the cultural centre of your city since 1954.
+            </p>
         </div>
+
+        <nav aria-label="Footer">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-white">Explore</h2>
+            <ul class="mt-4 space-y-2.5 text-sm">
+                <li><a href="index.html" class="transition hover:text-amber-400">Home</a></li>
+                <li><a href="catalog.html" class="transition hover:text-amber-400">Catalog</a></li>
+                <li><a href="about_us.html" class="transition hover:text-amber-400">About us</a></li>
+                <li><a href="contacts.html" class="transition hover:text-amber-400">Contacts</a></li>
+                <li><a href="basket.html" class="transition hover:text-amber-400">Shopping basket</a></li>
+            </ul>
+        </nav>
+
+        <div>
+            <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-white">Opening hours</h2>
+            <dl class="mt-4 space-y-2 text-sm">
+                <div class="flex justify-between gap-4">
+                    <dt>Monday</dt>
+                    <dd class="text-slate-300">Closed</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                    <dt>Tue – Fri</dt>
+                    <dd class="text-slate-300">10:00 – 20:00</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                    <dt>Sat – Sun</dt>
+                    <dd class="text-slate-300">11:00 – 18:00</dd>
+                </div>
+            </dl>
+        </div>
+
+        <div>
+            <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-white">Contacts</h2>
+            <address class="mt-4 space-y-2 text-sm not-italic">
+                <p class="leading-6">3828 Piermont Dr NE,<br>Albuquerque, NM 87111, USA</p>
+                <p><a href="tel:+15550179" class="transition hover:text-amber-400">555-0179</a></p>
+                <p><a href="mailto:fol@fol.kz" class="transition hover:text-amber-400">fol@fol.kz</a></p>
+            </address>
+        </div>
+
+    </div>
+
+    <div class="border-t border-white/10">
+        <div class="site-container flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+            <p>&copy; 1954&ndash;2025 Flexus. All rights reserved.</p>
+            <p>Built with HTML &amp; Tailwind CSS.</p>
+        </div>
+    </div>
 </footer>
+
 </body>
 </html>
