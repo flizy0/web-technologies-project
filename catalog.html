@@ -38,10 +38,10 @@
             <a href="catalog.html" class="nav-link nav-link-active" aria-current="page">Catalog</a>
             <a href="about_us.html" class="nav-link">About us</a>
             <a href="contacts.html" class="nav-link">Contacts</a>
-            <a href="basket.html" class="nav-link md:hidden">Basket<span data-basket-count class="hidden ml-1.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-700">0</span></a>
+            <a href="basket.html" class="nav-link md:hidden">Basket</a>
         </nav>
 
-        <a href="basket.html" class="btn-primary hidden md:inline-flex">Basket<span data-basket-count class="hidden rounded-full bg-white/25 px-1.5 py-0.5 text-xs font-semibold">0</span></a>
+        <a href="basket.html" class="btn-primary hidden md:inline-flex">Basket</a>
 
     </div>
 </header>
@@ -146,6 +146,7 @@
                 <ul id="book-list" class="grid w-full grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"></ul>
 
                 <p id="empty-state" class="card hidden p-8 text-center text-stone-500">No books found. Try another genre or search.</p>
+                <p id="load-error" class="card hidden p-8 text-center text-red-600" role="alert">Could not load the books. Please reload the page.</p>
 
                 <!-- One book card; js/catalog.js clones it for every visible book. -->
                 <template id="book-card-template">
@@ -157,7 +158,7 @@
                             <p data-field="author" class="mt-0.5 text-xs text-stone-500"></p>
                             <div class="mt-auto flex items-center justify-between pt-4">
                                 <span data-field="price" class="font-semibold text-amber-700"></span>
-                                <button type="button" data-add class="btn-mini cursor-pointer">Add</button>
+                                <a href="basket.html" class="btn-mini">Add</a>
                             </div>
                         </div>
                     </li>
