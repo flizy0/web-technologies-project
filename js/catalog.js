@@ -64,6 +64,8 @@ function sortBooks(items) {
     items.sort((a, b) => b.price - a.price);
   } else if (order === 'title-asc') {
     items.sort((a, b) => a.title.localeCompare(b.title));
+  } else if (order === 'title-desc') {
+    items.sort((a, b) => b.title.localeCompare(a.title));
   } else if (order === 'author-asc') {
     items.sort((a, b) => a.author.localeCompare(b.author));
   }
