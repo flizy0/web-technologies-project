@@ -7,8 +7,10 @@
 
 @import "tailwindcss" source(none);
 
-/* Only the HTML files in the project root are scanned for classes. */
+/* Only the HTML files in the project root are scanned for classes,
+   plus the scripts, because some cards are built in JavaScript. */
 @source "../*.html";
+@source "../js/*.js";
 
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
@@ -93,6 +95,36 @@
     @apply bg-amber-50 text-amber-700;
   }
 
+  /* ---------- R1 · burger menu ----------
+     Display is controlled here, not by Tailwind's hidden/flex utilities,
+     so that the class JavaScript toggles always wins. */
+  .main-nav {
+    display: none;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  @media (min-width: 48rem) {
+    .main-nav {
+      display: flex;
+    }
+  }
+
+  /* The burger button shows a cross while the menu is open. */
+  .menu-icon-close {
+    display: none;
+  }
+
+  #menu-toggle[aria-expanded="true"] .menu-icon-open {
+    display: none;
+  }
+
+  #menu-toggle[aria-expanded="true"] .menu-icon-close {
+    display: block;
+  }
+
   /* ---------- Forms ---------- */
   .field-label {
     @apply mb-2 block text-sm font-medium text-slate-700;
@@ -100,6 +132,42 @@
 
   .field {
     @apply w-full rounded-lg border border-stone-300 bg-stone-100 px-4 py-3 text-sm text-slate-900 transition placeholder:text-stone-400 focus:border-amber-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200;
+  }
+
+  /* a field the script has marked as wrong */
+  .field.is-invalid {
+    @apply border-red-400 bg-red-50 focus:border-red-500 focus:ring-red-200;
+  }
+
+  /* ---------- Back-to-top arrow ----------
+     Hidden with opacity + visibility, so it can fade in.
+     The click is handled in js/scroll-top.js. */
+  .to-top {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.5rem);
+    transition: opacity 200ms ease, transform 200ms ease, visibility 200ms ease;
+  }
+
+  .to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .to-top {
+      transition: none;
+    }
+  }
+
+  /* ---------- Modal window (checkout confirmation) ---------- */
+  .modal {
+    display: none;
+  }
+
+  .modal.is-open {
+    display: flex;
   }
 
   /* ---------- Accessibility ---------- */

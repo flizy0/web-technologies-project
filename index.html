@@ -6,6 +6,10 @@
     <meta name="description" content="Flexus is an independent bookshop and library with 50,000 titles, quiet reading rooms and a children's department.">
     <title>Flexus — Independent bookshop &amp; library</title>
     <link rel="stylesheet" href="./css/output.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/scroll-top.js" defer></script>
 </head>
 <body class="flex min-h-screen flex-col bg-stone-50 text-stone-800">
 
@@ -23,24 +27,26 @@
             <span class="font-serif text-xl font-semibold tracking-tight text-slate-900">Flexus</span>
         </a>
 
-        <input type="checkbox" id="menu-toggle" class="peer hidden">
-
-        <label for="menu-toggle" class="ml-auto cursor-pointer rounded-lg p-2 text-slate-600 transition hover:bg-stone-100 md:hidden">
-            <span class="sr-only">Toggle navigation</span>
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <button type="button" id="menu-toggle"
+                class="ml-auto cursor-pointer rounded-lg p-2 text-slate-600 transition hover:bg-stone-100 md:hidden"
+                aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+            <svg class="menu-icon-open h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
-        </label>
+            <svg class="menu-icon-close h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+        </button>
 
-        <nav aria-label="Main" class="hidden w-full flex-col gap-1 border-t border-stone-200 pt-3 peer-checked:flex md:flex md:w-auto md:flex-row md:items-center md:gap-2 md:border-0 md:pt-0">
+        <nav id="main-nav" aria-label="Main" class="main-nav w-full flex-col gap-1 border-t border-stone-200 pt-3 md:w-auto md:flex-row md:items-center md:gap-2 md:border-0 md:pt-0">
             <a href="index.html" class="nav-link nav-link-active" aria-current="page">Home</a>
             <a href="catalog.html" class="nav-link">Catalog</a>
             <a href="about_us.html" class="nav-link">About us</a>
             <a href="contacts.html" class="nav-link">Contacts</a>
-            <a href="basket.html" class="nav-link md:hidden">Basket</a>
+            <a href="basket.html" class="nav-link md:hidden">Basket <span data-cart-count class="ml-1.5 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">0</span></a>
         </nav>
 
-        <a href="basket.html" class="btn-primary hidden md:inline-flex">Basket</a>
+        <a href="basket.html" class="btn-primary hidden md:inline-flex">Basket <span data-cart-count class="ml-1 rounded-full bg-white/25 px-2 py-0.5 text-[11px] font-bold">0</span></a>
 
     </div>
 </header>
@@ -179,7 +185,7 @@
                         <p class="text-xs text-stone-500">J.R.R. Tolkien</p>
                         <div class="mt-auto flex items-center justify-between pt-4">
                             <span class="font-semibold text-amber-700">$19.99</span>
-                            <a href="basket.html" class="btn-mini">Add</a>
+                            <button type="button" class="btn-mini js-add" data-id="13" aria-label="Add The Hobbit to basket">Add</button>
                         </div>
                     </div>
                 </li>
@@ -197,7 +203,7 @@
                         <p class="text-xs text-stone-500">Frank Herbert</p>
                         <div class="mt-auto flex items-center justify-between pt-4">
                             <span class="font-semibold text-amber-700">$15.00</span>
-                            <a href="basket.html" class="btn-mini">Add</a>
+                            <button type="button" class="btn-mini js-add" data-id="7" aria-label="Add Dune to basket">Add</button>
                         </div>
                     </div>
                 </li>
@@ -215,7 +221,7 @@
                         <p class="text-xs text-stone-500">George Orwell</p>
                         <div class="mt-auto flex items-center justify-between pt-4">
                             <span class="font-semibold text-amber-700">$13.99</span>
-                            <a href="basket.html" class="btn-mini">Add</a>
+                            <button type="button" class="btn-mini js-add" data-id="8" aria-label="Add 1984 to basket">Add</button>
                         </div>
                     </div>
                 </li>
@@ -233,7 +239,7 @@
                         <p class="text-xs text-stone-500">Yuval Noah Harari</p>
                         <div class="mt-auto flex items-center justify-between pt-4">
                             <span class="font-semibold text-amber-700">$14.99</span>
-                            <a href="basket.html" class="btn-mini">Add</a>
+                            <button type="button" class="btn-mini js-add" data-id="33" aria-label="Add Sapiens to basket">Add</button>
                         </div>
                     </div>
                 </li>
@@ -369,6 +375,15 @@
         </div>
     </div>
 </footer>
+
+<!-- Back to top -->
+<button type="button"
+        class="to-top fixed bottom-6 right-6 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-amber-600 text-white shadow-lg hover:bg-amber-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+        aria-label="Back to top">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+</button>
 
 </body>
 </html>

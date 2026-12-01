@@ -6,6 +6,12 @@
     <meta name="description" content="Your Flexus shopping basket — review the selected titles and continue to checkout.">
     <title>Shopping basket — Flexus</title>
     <link rel="stylesheet" href="./css/output.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/basket.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/scroll-top.js" defer></script>
 </head>
 <body class="flex min-h-screen flex-col bg-stone-50 text-stone-800">
 
@@ -23,24 +29,26 @@
             <span class="font-serif text-xl font-semibold tracking-tight text-slate-900">Flexus</span>
         </a>
 
-        <input type="checkbox" id="menu-toggle" class="peer hidden">
-
-        <label for="menu-toggle" class="ml-auto cursor-pointer rounded-lg p-2 text-slate-600 transition hover:bg-stone-100 md:hidden">
-            <span class="sr-only">Toggle navigation</span>
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <button type="button" id="menu-toggle"
+                class="ml-auto cursor-pointer rounded-lg p-2 text-slate-600 transition hover:bg-stone-100 md:hidden"
+                aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+            <svg class="menu-icon-open h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
-        </label>
+            <svg class="menu-icon-close h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+        </button>
 
-        <nav aria-label="Main" class="hidden w-full flex-col gap-1 border-t border-stone-200 pt-3 peer-checked:flex md:flex md:w-auto md:flex-row md:items-center md:gap-2 md:border-0 md:pt-0">
+        <nav id="main-nav" aria-label="Main" class="main-nav w-full flex-col gap-1 border-t border-stone-200 pt-3 md:w-auto md:flex-row md:items-center md:gap-2 md:border-0 md:pt-0">
             <a href="index.html" class="nav-link">Home</a>
             <a href="catalog.html" class="nav-link">Catalog</a>
             <a href="about_us.html" class="nav-link">About us</a>
             <a href="contacts.html" class="nav-link">Contacts</a>
-            <a href="basket.html" class="nav-link nav-link-active md:hidden" aria-current="page">Basket</a>
+            <a href="basket.html" class="nav-link nav-link-active md:hidden" aria-current="page">Basket <span data-cart-count class="ml-1.5 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">0</span></a>
         </nav>
 
-        <a href="basket.html" class="btn-primary hidden ring-2 ring-amber-300 ring-offset-2 md:inline-flex" aria-current="page">Basket</a>
+        <a href="basket.html" class="btn-primary hidden ring-2 ring-amber-300 ring-offset-2 md:inline-flex" aria-current="page">Basket <span data-cart-count class="ml-1 rounded-full bg-white/25 px-2 py-0.5 text-[11px] font-bold">0</span></a>
 
     </div>
 </header>
@@ -52,92 +60,27 @@
         <div class="site-container py-10 sm:py-14">
             <p class="eyebrow">Checkout</p>
             <h1 class="page-title mt-3">Shopping basket</h1>
-            <p class="mt-3 text-sm text-stone-600">4 books &middot; Free shipping on orders over $75</p>
+            <p class="mt-3 text-sm text-stone-600"><span id="basket-count-text">0 books</span> &middot; Free shipping on orders over $75</p>
         </div>
     </section>
 
     <!-- ============ Basket ============ -->
     <section class="site-container py-10 sm:py-14">
 
-        <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+        <!-- Empty basket -->
+        <div id="basket-empty" class="hidden rounded-xl border border-stone-200 bg-white px-6 py-16 text-center shadow-sm">
+            <h2 class="font-serif text-xl font-semibold text-slate-900">Your basket is empty</h2>
+            <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-stone-600">
+                Add a few books from the catalog and they will show up here.
+            </p>
+            <a href="catalog.html" class="btn-primary mt-6">Browse the catalog</a>
+        </div>
+
+        <div id="basket-layout" class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
 
             <!-- Items -->
             <div>
-                <ul class="divide-y divide-stone-200 overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm">
-
-                    <li>
-                        <article class="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
-                            <img src="./covers/the-hobbit.jpg" alt="Book cover: The Hobbit by J.R.R. Tolkien"
-                                 class="h-28 w-20 shrink-0 rounded-lg object-cover">
-                            <div class="min-w-0 flex-1">
-                                <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Fantasy</span>
-                                <h2 class="mt-1 font-serif text-base font-semibold text-slate-900">The Hobbit</h2>
-                                <p class="text-sm text-stone-500">J.R.R. Tolkien &middot; Hardcover</p>
-                                <p class="mt-1 text-sm font-semibold text-amber-700">$19.99</p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-x-6 gap-y-3 sm:ml-auto">
-                                <div class="flex items-center rounded-lg border border-stone-300" role="group" aria-label="Quantity of The Hobbit">
-                                    <button type="button" aria-label="Decrease quantity of The Hobbit"
-                                            class="px-3 py-1.5 text-stone-500 transition hover:text-stone-900">&minus;</button>
-                                    <span class="min-w-6 text-center text-sm font-medium">2</span>
-                                    <button type="button" aria-label="Increase quantity of The Hobbit"
-                                            class="px-3 py-1.5 text-stone-500 transition hover:text-stone-900">+</button>
-                                </div>
-                                <span class="w-20 text-right font-semibold text-slate-900">$39.98</span>
-                                <button type="button" class="text-sm text-red-600 transition hover:text-red-700 hover:underline">Remove</button>
-                            </div>
-                        </article>
-                    </li>
-
-                    <li>
-                        <article class="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
-                            <img src="./covers/dune.jpg" alt="Book cover: Dune by Frank Herbert"
-                                 class="h-28 w-20 shrink-0 rounded-lg object-cover">
-                            <div class="min-w-0 flex-1">
-                                <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Sci-Fi</span>
-                                <h2 class="mt-1 font-serif text-base font-semibold text-slate-900">Dune</h2>
-                                <p class="text-sm text-stone-500">Frank Herbert &middot; Paperback</p>
-                                <p class="mt-1 text-sm font-semibold text-amber-700">$15.00</p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-x-6 gap-y-3 sm:ml-auto">
-                                <div class="flex items-center rounded-lg border border-stone-300" role="group" aria-label="Quantity of Dune">
-                                    <button type="button" aria-label="Decrease quantity of Dune"
-                                            class="px-3 py-1.5 text-stone-500 transition hover:text-stone-900">&minus;</button>
-                                    <span class="min-w-6 text-center text-sm font-medium">1</span>
-                                    <button type="button" aria-label="Increase quantity of Dune"
-                                            class="px-3 py-1.5 text-stone-500 transition hover:text-stone-900">+</button>
-                                </div>
-                                <span class="w-20 text-right font-semibold text-slate-900">$15.00</span>
-                                <button type="button" class="text-sm text-red-600 transition hover:text-red-700 hover:underline">Remove</button>
-                            </div>
-                        </article>
-                    </li>
-
-                    <li>
-                        <article class="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
-                            <img src="./covers/atomic-habits.jpg" alt="Book cover: Atomic Habits by James Clear"
-                                 class="h-28 w-20 shrink-0 rounded-lg object-cover">
-                            <div class="min-w-0 flex-1">
-                                <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Self-help</span>
-                                <h2 class="mt-1 font-serif text-base font-semibold text-slate-900">Atomic Habits</h2>
-                                <p class="text-sm text-stone-500">James Clear &middot; Paperback</p>
-                                <p class="mt-1 text-sm font-semibold text-amber-700">$12.50</p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-x-6 gap-y-3 sm:ml-auto">
-                                <div class="flex items-center rounded-lg border border-stone-300" role="group" aria-label="Quantity of Atomic Habits">
-                                    <button type="button" aria-label="Decrease quantity of Atomic Habits"
-                                            class="px-3 py-1.5 text-stone-500 transition hover:text-stone-900">&minus;</button>
-                                    <span class="min-w-6 text-center text-sm font-medium">1</span>
-                                    <button type="button" aria-label="Increase quantity of Atomic Habits"
-                                            class="px-3 py-1.5 text-stone-500 transition hover:text-stone-900">+</button>
-                                </div>
-                                <span class="w-20 text-right font-semibold text-slate-900">$12.50</span>
-                                <button type="button" class="text-sm text-red-600 transition hover:text-red-700 hover:underline">Remove</button>
-                            </div>
-                        </article>
-                    </li>
-
-                </ul>
+                <ul id="cart-list" class="divide-y divide-stone-200 overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm"></ul>
 
                 <a href="catalog.html" class="mt-6 inline-block text-sm font-medium text-amber-700 transition hover:text-amber-800 hover:underline">&larr; Continue shopping</a>
             </div>
@@ -149,32 +92,29 @@
 
                     <dl class="mt-4 space-y-3 text-sm">
                         <div class="flex justify-between">
-                            <dt class="text-stone-500">Subtotal (4 books)</dt>
-                            <dd class="font-medium text-slate-900">$67.48</dd>
+                            <dt class="text-stone-500">Subtotal <span id="summary-count">(0 books)</span></dt>
+                            <dd id="summary-subtotal" class="font-medium text-slate-900">$0.00</dd>
                         </div>
                         <div class="flex justify-between">
                             <dt class="text-stone-500">Shipping</dt>
-                            <dd class="font-medium text-slate-900">$5.00</dd>
+                            <dd id="summary-shipping" class="font-medium text-slate-900">Free</dd>
                         </div>
                     </dl>
 
                     <dl class="mt-4 flex justify-between border-t border-stone-200 pt-4 text-base font-bold text-slate-900">
                         <dt>Total</dt>
-                        <dd>$72.48</dd>
+                        <dd id="summary-total">$0.00</dd>
                     </dl>
 
-                    <a href="#" class="btn-primary mt-5 w-full">Proceed to checkout</a>
+                    <button type="button" id="checkout-open" class="btn-primary mt-5 w-full">Proceed to checkout</button>
 
                     <p class="mt-3 text-center text-xs text-stone-500">
                         Secure payment &middot; 14-day returns
                     </p>
                 </div>
 
-                <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
-                    <p class="text-xs leading-6 text-amber-900">
-                        <strong class="font-semibold">Almost there.</strong>
-                        Add $7.52 more to your order and delivery is free.
-                    </p>
+                <div id="shipping-note" class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
+                    <p id="shipping-note-text" class="text-xs leading-6 text-amber-900"></p>
                 </div>
             </aside>
 
@@ -207,7 +147,7 @@
                         <p class="text-xs text-stone-500">Paulo Coelho</p>
                         <div class="mt-auto flex items-center justify-between pt-4">
                             <span class="font-semibold text-amber-700">$9.99</span>
-                            <a href="basket.html" class="btn-mini">Add</a>
+                            <button type="button" class="btn-mini js-add" data-id="31" aria-label="Add The Alchemist to basket">Add</button>
                         </div>
                     </div>
                 </li>
@@ -225,7 +165,7 @@
                         <p class="text-xs text-stone-500">George Orwell</p>
                         <div class="mt-auto flex items-center justify-between pt-4">
                             <span class="font-semibold text-amber-700">$13.99</span>
-                            <a href="basket.html" class="btn-mini">Add</a>
+                            <button type="button" class="btn-mini js-add" data-id="8" aria-label="Add 1984 to basket">Add</button>
                         </div>
                     </div>
                 </li>
@@ -243,7 +183,7 @@
                         <p class="text-xs text-stone-500">Yuval Noah Harari</p>
                         <div class="mt-auto flex items-center justify-between pt-4">
                             <span class="font-semibold text-amber-700">$14.99</span>
-                            <a href="basket.html" class="btn-mini">Add</a>
+                            <button type="button" class="btn-mini js-add" data-id="33" aria-label="Add Sapiens to basket">Add</button>
                         </div>
                     </div>
                 </li>
@@ -261,7 +201,7 @@
                         <p class="text-xs text-stone-500">Matt Haig</p>
                         <div class="mt-auto flex items-center justify-between pt-4">
                             <span class="font-semibold text-amber-700">$11.99</span>
-                            <a href="basket.html" class="btn-mini">Add</a>
+                            <button type="button" class="btn-mini js-add" data-id="34" aria-label="Add The Midnight Library to basket">Add</button>
                         </div>
                     </div>
                 </li>
@@ -336,6 +276,62 @@
         </div>
     </div>
 </footer>
+
+<!-- ============ Checkout confirmation window ============ -->
+<div id="checkout-modal" class="modal fixed inset-0 z-[100] items-center justify-center p-4"
+     role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+
+    <div class="absolute inset-0 bg-slate-900/60" data-close-modal></div>
+
+    <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl sm:p-8">
+
+        <button type="button" id="checkout-close"
+                class="absolute right-4 top-4 cursor-pointer rounded-lg p-1.5 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700"
+                aria-label="Close">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+        </button>
+
+        <div id="checkout-view">
+            <p class="eyebrow">Checkout</p>
+            <h2 id="checkout-title" class="display-2 mt-2">Confirm your order</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-600">
+                You are about to pay for <span id="checkout-count" class="font-semibold text-slate-900">0 books</span>.
+            </p>
+
+            <div class="mt-5 flex items-center justify-between rounded-xl border border-stone-200 bg-stone-50 px-4 py-3">
+                <span class="text-sm text-stone-500">Total to pay</span>
+                <span id="checkout-total" class="font-serif text-2xl font-semibold text-slate-900">$0.00</span>
+            </div>
+
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                <button type="button" id="checkout-confirm" class="btn-primary flex-1">Go to payment</button>
+                <button type="button" id="checkout-cancel" class="btn-outline flex-1">Cancel</button>
+            </div>
+        </div>
+
+        <div id="checkout-done" class="hidden text-center">
+            <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-xl font-bold text-amber-700" aria-hidden="true">&#10003;</span>
+            <h2 class="display-2 mt-4">Order confirmed</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-600">
+                Payment is not connected yet — it arrives in the final project.
+                Your basket is saved.
+            </p>
+            <button type="button" id="checkout-done-close" class="btn-primary mt-6 w-full">Close</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Back to top -->
+<button type="button"
+        class="to-top fixed bottom-6 right-6 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-amber-600 text-white shadow-lg hover:bg-amber-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+        aria-label="Back to top">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+</button>
 
 </body>
 </html>
