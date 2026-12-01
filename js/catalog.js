@@ -35,9 +35,29 @@ async function loadBooks() {
     catalogBooks = await response.json();
     renderCards();
   } catch (error) {
-    console.warn('Could not load the books:', error);
-    resultsCount.textContent = '';
-    errorMessage.classList.remove('hidden');
+    // opened as a file:// page the browser blocks fetch, and the JSON may be
+    // missing on a fresh clone — in that case the same books come from data.js
+    console.warn('Could not load data/items.json, using js/data.js instead:', error);
+
+    const fallback = typeof books === 'undefined' ? [] : books;
+
+    catalogBooks = fallback
+      .filter((book) => book.catalog !== false)
+      .map((book) => ({
+        id: book.id,
+        title: book.title,
+        author: book.author,
+        genre: book.genre,
+        price: book.price,
+        image: book.cover,
+      }));
+
+    if (catalogBooks.length > 0) {
+      renderCards();
+    } else {
+      resultsCount.textContent = '';
+      errorMessage.classList.remove('hidden');
+    }
   }
 }
 
