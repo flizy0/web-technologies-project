@@ -53,6 +53,31 @@ npm run build   # one-off build
 npm run watch   # rebuild on every save, while you work
 ```
 
+## Midterm 2 features
+
+Vanilla JavaScript only, one file per page, all loaded with `defer` in `<head>`.
+Two features per member (some took three).
+
+| Feature | Owner | File | Page |
+| ------- | ----- | ---- | ---- |
+| **R1** · burger menu | Alen | `js/common.js` | every page |
+| **R2** · light / dark theme, saved in `localStorage` | Alen | `js/theme.js`, `css/input.css` | every page |
+| **R3** · cards from data, search, genre filter | Talgat | `js/catalog.js`, `data/items.json` | catalog |
+| sort by price / title / author | Talgat | `js/catalog.js` | catalog |
+| **R4** · form validation, live on input | Jamil | `js/contacts.js` | contacts |
+| character counter for the message (300) | Jamil | `js/contacts.js` | contacts |
+| cart with a counter in the header | Eldar | `js/cart.js`, `js/data.js` | every page |
+| order calculator (quantity, shipping rule) | Eldar | `js/basket.js` | basket |
+| modal window: checkout confirmation | Eldar | `js/modal.js` | basket |
+| modal window: book details | Eldar | `js/book-modal.js` | catalog |
+| stats counter animation | Kamilla | `ab.js` | about us |
+| countdown timer to a date | Kamilla | `ab.js` | about us |
+| back-to-top arrow | Kamilla | `js/scroll-top.js` | every page |
+
+R3 loads its data with `fetch` from `data/items.json` (with a "Loading…" message and an
+error message). If the page is opened as `file://`, where the browser blocks `fetch`,
+the same books are taken from `js/data.js`, so the catalog still works.
+
 ## Design tokens
 
 | Token | Value | Used for |
@@ -93,6 +118,8 @@ are used here for a course project only.
 
 ## Notes
 
-* `js/tailwind.js` and `tailwind.js` are the old Tailwind browser build — no longer
-  referenced, can be deleted.
-* `books_photos/` is superseded by `covers/` and can be deleted too.
+* `books_photos/` is superseded by `covers/` and can be deleted.
+* The theme lives in `localStorage` under `flexus-theme` (`'dark'` / `'light'`),
+  the cart under `flexus-cart` (a JSON array of `{ id, qty }`).
+* The dark theme is a set of `body.dark …` rules at the end of `css/input.css`.
+  They sit outside `@layer` on purpose, so they beat the Tailwind utilities.
