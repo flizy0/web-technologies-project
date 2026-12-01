@@ -1,7 +1,3 @@
-// Catalog page
-// R3: the book cards are built from data/items.json, with search and genre filter.
-// Sort: the cards can be sorted by price, title or author.
-
 const filterForm = document.querySelector('#filter-form');
 const searchInput = document.querySelector('#search');
 const sortSelect = document.querySelector('#sort');
@@ -11,17 +7,16 @@ const emptyMessage = document.querySelector('#empty-state');
 const errorMessage = document.querySelector('#load-error');
 const cardTemplate = document.querySelector('#book-card-template');
 
-let books = []; // filled by loadBooks()
+let books = []; // заполняется лоадбукс который в конце
 
-// ---------- R3: load the books from the JSON file ----------
-// Shows "Loading…" while waiting and an error message if something goes wrong.
+//r3
 async function loadBooks() {
-  resultsCount.textContent = 'Loading…';
+  resultsCount.textContent = 'Loading…'; //изначально показывает лоадинг
 
   try {
     const response = await fetch('data/items.json');
     if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`); // fetch does not fail on 404 by itself
+      throw new Error(`HTTP ${response.status}`); //фетч сам ошибки не ловит почти
     }
     books = await response.json();
     renderCards();
@@ -32,20 +27,14 @@ async function loadBooks() {
   }
 }
 
-// ---------- R3: genre filter and search ----------
 function getCheckedGenres() {
   const checkboxes = filterForm.querySelectorAll('input[name="genre"]:checked');
-  return Array.from(checkboxes).map((checkbox) => checkbox.value);
-}
-
-// Lower case, and "ë" becomes "e", so that "bronte" finds "Brontë".
-function simplify(text) {
-  return text.toLowerCase().replaceAll('ë', 'e');
+  return Array.from(checkboxes).map((checkbox) => checkbox.value); //arrayfrom потому что куэриселектор дает нодлист а у него нет функции map
 }
 
 function filterBooks() {
   const genres = getCheckedGenres();
-  const query = simplify(searchInput.value.trim());
+  const query = simplify(searchInput.value.trim()); //trim чтобы не засчитывать скобки
 
   return books.filter((book) => {
     const text = simplify(`${book.title} ${book.author}`);
@@ -53,8 +42,7 @@ function filterBooks() {
   });
 }
 
-// ---------- Sort: by price, title or author ----------
-// "default" keeps the order of the JSON file.
+//sorting с чем то типа компараторов
 function sortBooks(items) {
   const order = sortSelect.value;
 
@@ -73,10 +61,8 @@ function sortBooks(items) {
   return items;
 }
 
-// ---------- R3: build the cards ----------
-// Copies the card from <template> and puts one book into it.
 function createCard(book) {
-  const card = cardTemplate.content.cloneNode(true);
+  const card = cardTemplate.content.cloneNode(true); //там в html или css есть шаблон ее копирует типа
   const cover = card.querySelector('[data-field="cover"]');
 
   cover.src = book.image;
@@ -89,30 +75,25 @@ function createCard(book) {
   return card;
 }
 
-// Shows the books that match the filters, in the chosen order.
+// показывает только те что мэтчится
 function renderCards() {
-  if (books.length === 0) {
-    return; // still loading, or loading failed
-  }
+ 
+  const visibleBooks = sortBooks(filterBooks());
 
-  const visibleBooks = sortBooks(filterBooks()); // filter() makes a copy, so books stays unchanged
-
-  bookList.replaceChildren(); // remove the old cards
+  bookList.replaceChildren(); // старое удаляет
   visibleBooks.forEach((book) => bookList.append(createCard(book)));
 
   resultsCount.textContent = `Showing ${visibleBooks.length} of ${books.length} books`;
   emptyMessage.classList.toggle('hidden', visibleBooks.length > 0);
 }
 
-// ---------- Events ----------
 searchInput.addEventListener('input', renderCards);
 sortSelect.addEventListener('change', renderCards);
 filterForm.addEventListener('change', renderCards);
 
-// Pressing Enter in the form must not reload the page.
 filterForm.addEventListener('submit', (event) => event.preventDefault());
 
-// "Reset filters": this event fires before the checkboxes are restored, so we wait a moment.
+
 filterForm.addEventListener('reset', () => {
   setTimeout(() => {
     searchInput.value = '';
