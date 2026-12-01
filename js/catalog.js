@@ -7,12 +7,9 @@ const emptyMessage = document.querySelector('#empty-state');
 const errorMessage = document.querySelector('#load-error');
 const cardTemplate = document.querySelector('#book-card-template');
 
-// catalogBooks, not "books": js/data.js already declares a global "books"
 let catalogBooks = [];
 
-/** Lowercases the text and drops punctuation and accents,
- *  so the search finds "Ender's game" as "enders game"
- *  and "Brontë" as "bronte". */
+//чтобы не обращать внимание на регистр
 function simplify(text) {
   return text
     .toLowerCase()
@@ -35,8 +32,6 @@ async function loadBooks() {
     catalogBooks = await response.json();
     renderCards();
   } catch (error) {
-    // opened as a file:// page the browser blocks fetch, and the JSON may be
-    // missing on a fresh clone — in that case the same books come from data.js
     console.warn('Could not load data/items.json, using js/data.js instead:', error);
 
     const fallback = typeof books === 'undefined' ? [] : books;
@@ -106,7 +101,6 @@ function createCard(book) {
   card.querySelector('[data-field="author"]').textContent = book.author;
   card.querySelector('[data-field="price"]').textContent = `${book.price.toFixed(2)}`;
 
-  // the "Add" button belongs to the cart, so it needs the book id
   const addButton = card.querySelector('[data-field="add"]');
   if (addButton) {
     addButton.dataset.id = String(book.id);
