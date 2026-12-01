@@ -9,6 +9,7 @@
     <script src="js/common.js" defer></script>
     <script src="js/data.js" defer></script>
     <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
     <script src="js/scroll-top.js" defer></script>
 </head>
 <body class="flex min-h-screen flex-col bg-stone-50 text-stone-800">
@@ -67,48 +68,48 @@
 
     <!-- ============ Filter + shelf ============ -->
     <section class="site-container py-10 sm:py-12">
-        <div class="group flex flex-col gap-6 lg:flex-row lg:items-start">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-start">
 
             <!-- Filter -->
             <aside class="rounded-xl border border-stone-200 bg-white p-5 shadow-sm lg:sticky lg:top-28 lg:w-64 lg:shrink-0">
                 <h2 class="font-serif text-lg font-semibold text-slate-900">Filter by genre</h2>
                 <p class="mt-1 text-xs text-stone-500">Uncheck a genre to hide it.</p>
 
-                <form class="mt-4">
+                <form id="filter-form" class="mt-4">
                     <fieldset>
                         <legend class="sr-only">Genres</legend>
                         <ul class="space-y-1" id="filter-list">
                             <li>
                                 <label class="flex cursor-pointer select-none items-center gap-3 rounded-lg px-2 py-2 text-sm transition hover:bg-stone-50">
-                                    <input type="checkbox" id="filter-classic" checked
+                                    <input type="checkbox" id="filter-classic" name="genre" value="Classic" checked
                                            class="h-4 w-4 cursor-pointer rounded border-stone-300 accent-amber-600">
                                     <span class="font-medium text-stone-700">Classic</span>
                                 </label>
                             </li>
                             <li>
                                 <label class="flex cursor-pointer select-none items-center gap-3 rounded-lg px-2 py-2 text-sm transition hover:bg-stone-50">
-                                    <input type="checkbox" id="filter-scifi" checked
+                                    <input type="checkbox" id="filter-scifi" name="genre" value="Sci-Fi" checked
                                            class="h-4 w-4 cursor-pointer rounded border-stone-300 accent-amber-600">
                                     <span class="font-medium text-stone-700">Sci-Fi</span>
                                 </label>
                             </li>
                             <li>
                                 <label class="flex cursor-pointer select-none items-center gap-3 rounded-lg px-2 py-2 text-sm transition hover:bg-stone-50">
-                                    <input type="checkbox" id="filter-fantasy" checked
+                                    <input type="checkbox" id="filter-fantasy" name="genre" value="Fantasy" checked
                                            class="h-4 w-4 cursor-pointer rounded border-stone-300 accent-amber-600">
                                     <span class="font-medium text-stone-700">Fantasy</span>
                                 </label>
                             </li>
                             <li>
                                 <label class="flex cursor-pointer select-none items-center gap-3 rounded-lg px-2 py-2 text-sm transition hover:bg-stone-50">
-                                    <input type="checkbox" id="filter-romance" checked
+                                    <input type="checkbox" id="filter-romance" name="genre" value="Romance" checked
                                            class="h-4 w-4 cursor-pointer rounded border-stone-300 accent-amber-600">
                                     <span class="font-medium text-stone-700">Romance</span>
                                 </label>
                             </li>
                             <li>
                                 <label class="flex cursor-pointer select-none items-center gap-3 rounded-lg px-2 py-2 text-sm transition hover:bg-stone-50">
-                                    <input type="checkbox" id="filter-horror" checked
+                                    <input type="checkbox" id="filter-horror" name="genre" value="Horror" checked
                                            class="h-4 w-4 cursor-pointer rounded border-stone-300 accent-amber-600">
                                     <span class="font-medium text-stone-700">Horror</span>
                                 </label>
@@ -128,398 +129,48 @@
             </aside>
 
             <!-- Shelf -->
-            <ul id="book-list" class="grid w-full grid-cols-2 gap-4 md:grid-cols-3 lg:flex-1 xl:grid-cols-4">
-                <li data-genre="Classic" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-classic:checked]:flex">
-                    <img src="./covers/crime-and-punishment.jpg" alt="Book cover: Crime and Punishment by Fyodor Dostoevsky"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Classic</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Crime and Punishment</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Fyodor Dostoevsky</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$12.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="1" aria-label="Add Crime and Punishment to basket">Add</button>
-                        </div>
+            <div class="flex w-full min-w-0 flex-col gap-4 lg:flex-1">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <div class="flex-1">
+                        <label for="search" class="sr-only">Search by title or author</label>
+                        <input type="search" id="search" class="field" placeholder="Search by title or author" autocomplete="off">
                     </div>
-                </li>
-                <li data-genre="Classic" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-classic:checked]:flex">
-                    <img src="./covers/anna-karenina.jpg" alt="Book cover: Anna Karenina by Leo Tolstoy"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Classic</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Anna Karenina</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Leo Tolstoy</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$14.50</span>
-                            <button type="button" class="btn-mini js-add" data-id="2" aria-label="Add Anna Karenina to basket">Add</button>
-                        </div>
+                    <div class="flex items-center gap-3">
+                        <label for="sort" class="shrink-0 text-sm font-medium text-slate-700">Sort by</label>
+                        <select id="sort" class="field sm:w-auto">
+                            <option value="default">Default</option>
+                            <option value="price-asc">Price: low to high</option>
+                            <option value="price-desc">Price: high to low</option>
+                            <option value="title-asc">Title: A–Z</option>
+                            <option value="title-desc">Title: Z–A</option>
+                            <option value="author-asc">Author: A–Z</option>
+                        </select>
                     </div>
-                </li>
-                <li data-genre="Classic" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-classic:checked]:flex">
-                    <img src="./covers/don-quixote.jpg" alt="Book cover: Don Quixote by Miguel de Cervantes"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Classic</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Don Quixote</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Miguel de Cervantes</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$16.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="3" aria-label="Add Don Quixote to basket">Add</button>
+                </div>
+
+                <p id="results-count" class="text-sm text-stone-500" aria-live="polite"></p>
+
+                <ul id="book-list" class="grid w-full grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"></ul>
+
+                <p id="empty-state" class="card hidden p-8 text-center text-stone-500">No books found. Try another genre or search.</p>
+                <p id="load-error" class="card hidden p-8 text-center text-red-600" role="alert">Could not load the books. Please reload the page.</p>
+
+                <!-- One book card; js/catalog.js clones it for every visible book. -->
+                <template id="book-card-template">
+                    <li class="flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md">
+                        <img data-field="cover" alt="" class="aspect-[2/3] w-full bg-stone-100 object-cover">
+                        <div class="flex flex-1 flex-col p-4">
+                            <span data-field="genre" class="text-[11px] font-semibold uppercase tracking-wider text-amber-700"></span>
+                            <h2 data-field="title" class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900"></h2>
+                            <p data-field="author" class="mt-0.5 text-xs text-stone-500"></p>
+                            <div class="mt-auto flex items-center justify-between pt-4">
+                                <span data-field="price" class="font-semibold text-amber-700"></span>
+                                <button type="button" data-field="add" class="btn-mini js-add" data-id="">Add</button>
+                            </div>
                         </div>
-                    </div>
-                </li>
-                <li data-genre="Classic" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-classic:checked]:flex">
-                    <img src="./covers/the-odyssey.jpg" alt="Book cover: The Odyssey by Homer"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Classic</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">The Odyssey</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Homer</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$11.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="4" aria-label="Add The Odyssey to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Classic" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-classic:checked]:flex">
-                    <img src="./covers/madame-bovary.jpg" alt="Book cover: Madame Bovary by Gustave Flaubert"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Classic</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Madame Bovary</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Gustave Flaubert</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$10.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="5" aria-label="Add Madame Bovary to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Classic" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-classic:checked]:flex">
-                    <img src="./covers/great-expectations.jpg" alt="Book cover: Great Expectations by Charles Dickens"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Classic</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Great Expectations</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Charles Dickens</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$9.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="6" aria-label="Add Great Expectations to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Sci-Fi" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-scifi:checked]:flex">
-                    <img src="./covers/dune.jpg" alt="Book cover: Dune by Frank Herbert"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Sci-Fi</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Dune</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Frank Herbert</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$15.00</span>
-                            <button type="button" class="btn-mini js-add" data-id="7" aria-label="Add Dune to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Sci-Fi" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-scifi:checked]:flex">
-                    <img src="./covers/1984.jpg" alt="Book cover: 1984 by George Orwell"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Sci-Fi</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">1984</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">George Orwell</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$13.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="8" aria-label="Add 1984 to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Sci-Fi" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-scifi:checked]:flex">
-                    <img src="./covers/brave-new-world.jpg" alt="Book cover: Brave New World by Aldous Huxley"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Sci-Fi</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Brave New World</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Aldous Huxley</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$14.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="9" aria-label="Add Brave New World to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Sci-Fi" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-scifi:checked]:flex">
-                    <img src="./covers/the-martian.jpg" alt="Book cover: The Martian by Andy Weir"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Sci-Fi</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">The Martian</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Andy Weir</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$15.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="10" aria-label="Add The Martian to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Sci-Fi" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-scifi:checked]:flex">
-                    <img src="./covers/enders-game.jpg" alt="Book cover: Ender's Game by Orson Scott Card"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Sci-Fi</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Ender's Game</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Orson Scott Card</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$11.50</span>
-                            <button type="button" class="btn-mini js-add" data-id="11" aria-label="Add Ender's Game to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Sci-Fi" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-scifi:checked]:flex">
-                    <img src="./covers/foundation.jpg" alt="Book cover: Foundation by Isaac Asimov"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Sci-Fi</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Foundation</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Isaac Asimov</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$16.00</span>
-                            <button type="button" class="btn-mini js-add" data-id="12" aria-label="Add Foundation to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Fantasy" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-fantasy:checked]:flex">
-                    <img src="./covers/the-hobbit.jpg" alt="Book cover: The Hobbit by J.R.R. Tolkien"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Fantasy</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">The Hobbit</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">J.R.R. Tolkien</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$19.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="13" aria-label="Add The Hobbit to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Fantasy" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-fantasy:checked]:flex">
-                    <img src="./covers/harry-potter-and-the-philosophers-stone.jpg" alt="Book cover: Harry Potter and the Philosopher's Stone by J.K. Rowling"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Fantasy</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Harry Potter and the Philosopher's Stone</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">J.K. Rowling</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$14.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="14" aria-label="Add Harry Potter and the Philosopher's Stone to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Fantasy" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-fantasy:checked]:flex">
-                    <img src="./covers/the-name-of-the-wind.jpg" alt="Book cover: The Name of the Wind by Patrick Rothfuss"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Fantasy</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">The Name of the Wind</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Patrick Rothfuss</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$18.50</span>
-                            <button type="button" class="btn-mini js-add" data-id="15" aria-label="Add The Name of the Wind to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Fantasy" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-fantasy:checked]:flex">
-                    <img src="./covers/a-game-of-thrones.jpg" alt="Book cover: A Game of Thrones by George R.R. Martin"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Fantasy</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">A Game of Thrones</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">George R.R. Martin</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$17.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="16" aria-label="Add A Game of Thrones to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Fantasy" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-fantasy:checked]:flex">
-                    <img src="./covers/the-way-of-kings.jpg" alt="Book cover: The Way of Kings by Brandon Sanderson"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Fantasy</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">The Way of Kings</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Brandon Sanderson</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$21.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="17" aria-label="Add The Way of Kings to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Fantasy" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-fantasy:checked]:flex">
-                    <img src="./covers/the-lion-the-witch-and-the-wardrobe.jpg" alt="Book cover: The Lion, the Witch and the Wardrobe by C.S. Lewis"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Fantasy</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">The Lion, the Witch and the Wardrobe</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">C.S. Lewis</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$12.50</span>
-                            <button type="button" class="btn-mini js-add" data-id="18" aria-label="Add The Lion, the Witch and the Wardrobe to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Romance" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-romance:checked]:flex">
-                    <img src="./covers/pride-and-prejudice.jpg" alt="Book cover: Pride and Prejudice by Jane Austen"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Romance</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Pride and Prejudice</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Jane Austen</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$10.50</span>
-                            <button type="button" class="btn-mini js-add" data-id="19" aria-label="Add Pride and Prejudice to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Romance" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-romance:checked]:flex">
-                    <img src="./covers/jane-eyre.jpg" alt="Book cover: Jane Eyre by Charlotte Brontë"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Romance</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Jane Eyre</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Charlotte Brontë</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$11.00</span>
-                            <button type="button" class="btn-mini js-add" data-id="20" aria-label="Add Jane Eyre to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Romance" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-romance:checked]:flex">
-                    <img src="./covers/wuthering-heights.jpg" alt="Book cover: Wuthering Heights by Emily Brontë"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Romance</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Wuthering Heights</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Emily Brontë</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$10.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="21" aria-label="Add Wuthering Heights to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Romance" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-romance:checked]:flex">
-                    <img src="./covers/the-notebook.jpg" alt="Book cover: The Notebook by Nicholas Sparks"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Romance</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">The Notebook</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Nicholas Sparks</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$13.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="22" aria-label="Add The Notebook to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Romance" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-romance:checked]:flex">
-                    <img src="./covers/outlander.jpg" alt="Book cover: Outlander by Diana Gabaldon"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Romance</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Outlander</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Diana Gabaldon</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$16.50</span>
-                            <button type="button" class="btn-mini js-add" data-id="23" aria-label="Add Outlander to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Romance" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-romance:checked]:flex">
-                    <img src="./covers/me-before-you.jpg" alt="Book cover: Me Before You by Jojo Moyes"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Romance</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Me Before You</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Jojo Moyes</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$14.00</span>
-                            <button type="button" class="btn-mini js-add" data-id="24" aria-label="Add Me Before You to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Horror" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-horror:checked]:flex">
-                    <img src="./covers/dracula.jpg" alt="Book cover: Dracula by Bram Stoker"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Horror</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Dracula</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Bram Stoker</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$11.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="25" aria-label="Add Dracula to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Horror" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-horror:checked]:flex">
-                    <img src="./covers/frankenstein.jpg" alt="Book cover: Frankenstein by Mary Shelley"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Horror</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Frankenstein</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Mary Shelley</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$9.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="26" aria-label="Add Frankenstein to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Horror" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-horror:checked]:flex">
-                    <img src="./covers/the-shining.jpg" alt="Book cover: The Shining by Stephen King"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Horror</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">The Shining</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Stephen King</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$16.99</span>
-                            <button type="button" class="btn-mini js-add" data-id="27" aria-label="Add The Shining to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Horror" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-horror:checked]:flex">
-                    <img src="./covers/it.jpg" alt="Book cover: It by Stephen King"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Horror</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">It</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Stephen King</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$19.50</span>
-                            <button type="button" class="btn-mini js-add" data-id="28" aria-label="Add It to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Horror" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-horror:checked]:flex">
-                    <img src="./covers/house-of-leaves.jpg" alt="Book cover: House of Leaves by Mark Z. Danielewski"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Horror</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">House of Leaves</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Mark Z. Danielewski</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$22.00</span>
-                            <button type="button" class="btn-mini js-add" data-id="29" aria-label="Add House of Leaves to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-                <li data-genre="Horror" class="hidden flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-amber-300 hover:shadow-md group-has-[#filter-horror:checked]:flex">
-                    <img src="./covers/pet-sematary.jpg" alt="Book cover: Pet Sematary by Stephen King"
-                         class="aspect-[2/3] w-full bg-stone-100 object-cover">
-                    <div class="flex flex-1 flex-col p-4">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Horror</span>
-                        <h2 class="mt-1 font-serif text-base font-semibold leading-snug text-slate-900">Pet Sematary</h2>
-                        <p class="mt-0.5 text-xs text-stone-500">Stephen King</p>
-                        <div class="mt-auto flex items-center justify-between pt-4">
-                            <span class="font-semibold text-amber-700">$15.50</span>
-                            <button type="button" class="btn-mini js-add" data-id="30" aria-label="Add Pet Sematary to basket">Add</button>
-                        </div>
-                    </div>
-                </li>
-            </ul>
+                    </li>
+                </template>
+            </div>
         </div>
     </section>
 
