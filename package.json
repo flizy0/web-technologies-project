@@ -1,11 +1,13 @@
 {
   "name": "web-technologies-project",
   "version": "1.0.0",
-  "description": "HIIIIIIIIIIIIIIIIIIIIII!",
-  "main": "index.js",
+  "description": "Flexus — bookstore & library. Final Assessment project with Express and PostgreSQL.",
+  "main": "server/index.js",
   "scripts": {
-    "build": "tailwindcss -i ./css/input.css -o ./css/output.css",
-    "watch": "tailwindcss -i ./css/input.css -o ./css/output.css --watch",
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "build": "tailwindcss -i ./public/css/input.css -o ./public/css/output.css",
+    "watch": "tailwindcss -i ./public/css/input.css -o ./public/css/output.css --watch",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -21,6 +23,11 @@
   },
   "homepage": "https://github.com/flizy0/web-technologies-project#readme",
   "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
     "@tailwindcss/cli": "^4.3.0",
     "tailwindcss": "^4.3.3"
   }

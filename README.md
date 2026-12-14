@@ -1,125 +1,185 @@
 # Flexus — bookstore & library
 
-Static multi-page website for the Web Technologies course (Narxoz).
-HTML + Tailwind CSS only — **no JavaScript**.
+Flexus is a small online bookstore and library for a fictional cultural centre in
+Albuquerque. Visitors browse a shelf of thirty books, search and filter it by genre,
+open a book for details, put titles into a basket, switch the site between a light
+and a dark theme, and send an inquiry through the contact form. The books come from a
+PostgreSQL database through a small Express API, the inquiries are stored in the same
+database, and a separate admin page lists the inquiries and lets a librarian add or
+delete books. The site itself is written in plain HTML, Tailwind CSS and vanilla
+JavaScript; the server is Node.js with Express and `pg`.
 
-## Pages
+---
 
-Page          | What it is
-------------- | -------------
-`index.html`    | Home — hero, genres, bestsellers, "why us"
-`catalog.html`  | Catalog — 30 titles with a CSS-only genre filter
-`about_us.html` | About — mission, values, team
-`contacts.html` | Contacts — staff cards, map, inquiry form
-`basket.html`   | Shopping basket — items, quantities, order summary
+## Team and what each member did
 
-Owner         | Page
-------------- | -------------
-Alen          | index.html
-Kamilla       | about_us.html
-Talgat        | catalog.html
-Eldar         | basket.html
-Jamil         | contacts.html
+| Member | Area | Files |
+| ------ | ---- | ----- |
+| **Alen** | server skeleton, database connection, secrets, README | `server/index.js`, `server/db.js`, `.env.example`, `.gitignore`, `README.md` |
+| **Talgat** | book routes and the catalog page | `server/routes/items.js`, `public/js/catalog.js` |
+| **Jamil** | inquiry routes and the contact form | `server/routes/requests.js`, `public/js/contacts.js` |
+| **Eldar** | admin page, basket, modal windows, cart | `public/admin.html`, `public/js/admin.js`, `public/js/basket.js`, `public/js/cart.js`, `public/js/modal.js`, `public/js/book-modal.js` |
+| **Kamilla** | database schema and demo data, presentation | `database/schema.sql`, `database/seed.sql`, `docs/presentation.pdf` |
 
-## Running it
+Shared work from the earlier midterms (layout, theme, burger menu, back-to-top arrow)
+stays in `public/css/input.css`, `public/js/theme.js`, `public/js/common.js`,
+`public/js/scroll-top.js` and `public/js/ab.js`.
 
-Open `index.html` in a browser. That is all — the pages are plain HTML and the
-compiled stylesheet is already committed in `css/output.css`.
+---
 
-## Styles
+## Fixes from the earlier feedback
 
-All five pages share **one** stylesheet: `css/output.css`, built from
-`css/input.css`. It is not edited by hand.
+The Midterm 1 and Midterm 2 projects were not returned with written feedback, so there
+were no listed mistakes to fix.
 
-`css/input.css` contains:
+| Feedback (what was wrong) | What we changed | File(s) |
+| ------------------------- | --------------- | ------- |
+| No mistakes in the Midterm feedback | — | — |
 
-1. `@import "tailwindcss"` — the framework itself.
-2. `@source "../*.html"` — which files are scanned for class names.
-3. `@theme` — font stacks.
-4. `@layer components` — the reusable classes shared by every page:
-   `site-container`, `card`, `btn-primary`, `btn-outline`, `btn-mini`,
-   `nav-link`, `field`, `eyebrow`, `display-1`, `display-2`, `page-title`, …
+While preparing the final version we did find and fix three problems of our own; they are
+listed here for completeness:
 
-Change the look of the whole site in one place — edit those classes.
+| Problem we found | What we changed | File(s) |
+| ---------------- | --------------- | ------- |
+| The catalog search called a `simplify()` function that was never defined, so the shelf stayed empty | wrote the function: lower case, accents and punctuation removed | `public/js/catalog.js` |
+| `let books` in the catalog clashed with `const books` in `data.js` (`Identifier 'books' has already been declared`) | renamed the variable to `catalogBooks` | `public/js/catalog.js` |
+| PostgreSQL returns `NUMERIC` as a string, so `price.toFixed()` broke on the page | price is cast to `float8` in the query | `server/routes/items.js` |
 
-### Rebuilding the CSS
+---
 
-Required after adding or changing any Tailwind class in the HTML,
-otherwise the class simply does not exist in `output.css`.
+## How to run it on a new computer
 
-```bash
-npm install     # only the first time
-npm run build   # one-off build
-npm run watch   # rebuild on every save, while you work
+You need **Node.js 18 or newer** and **PostgreSQL 14 or newer** (both are free).
+
+1. **Get the code**
+
+   ```bash
+   git clone https://github.com/flizy0/web-technologies-project.git
+   cd web-technologies-project
+   ```
+
+2. **Install the packages**
+
+   ```bash
+   npm install
+   ```
+
+3. **Create the database**
+
+   ```bash
+   createdb -U postgres flexus
+   ```
+
+   (On Windows `createdb` lives in `C:\Program Files\PostgreSQL\<version>\bin`.
+   You can also create an empty database named `flexus` in pgAdmin instead.)
+
+4. **Create the tables and load the demo books**
+
+   ```bash
+   psql -U postgres -d flexus -f database/schema.sql
+   psql -U postgres -d flexus -f database/seed.sql
+   ```
+
+   These two files rebuild everything from nothing: 34 books and 2 example inquiries.
+
+5. **Write your own settings**
+
+   Copy `.env.example` to `.env` and put your PostgreSQL password in it:
+
+   ```
+   PORT=3000
+   DB_HOST=localhost
+   DB_PORT=5432
+   DB_USER=postgres
+   DB_PASSWORD=your-password-here
+   DB_NAME=flexus
+   ```
+
+   `.env` is in `.gitignore` and is never committed.
+
+6. **Start it**
+
+   ```bash
+   npm start
+   ```
+
+7. **Open it**
+
+   * the website — <http://localhost:3000>
+   * the admin page — <http://localhost:3000/admin.html> (not linked from the menu)
+
+If you change any Tailwind class in the HTML or JavaScript, rebuild the stylesheet with
+`npm run build` (or keep `npm run watch` running while you work).
+
+---
+
+## API
+
+Every route answers with JSON and the right status code. Wrong data gets `400` with
+`{ "error": "…" }`, an unknown id gets `404`, a broken query gets `500`.
+
+| Method | Route | What it does | Answer |
+| ------ | ----- | ------------ | ------ |
+| `GET` | `/api/items` | returns all book cards | `200` + array |
+| `POST` | `/api/items` | adds a card (admin page); checks title, author, genre, format, price | `201` + the new row, or `400` |
+| `DELETE` | `/api/items/:id` | deletes a card (admin page) | `204`, or `404` if there is no such id |
+| `POST` | `/api/requests` | saves what a visitor sent with the contact form | `201` + the new row, or `400` |
+| `GET` | `/api/requests` | returns all submissions (admin page), newest first | `200` + array |
+
+All SQL with visitor data uses placeholders (`$1`, `$2`, …), so text typed by a visitor
+can never become part of the query.
+
+---
+
+## The database
+
+Two tables, created by `database/schema.sql` and filled by `database/seed.sql`.
+
+### `books` — the cards on the catalog page
+
+| Field | Type | Rules | Why |
+| ----- | ---- | ----- | --- |
+| `id` | `SERIAL` | primary key | automatic number |
+| `title` | `VARCHAR(200)` | `NOT NULL` | book title, longer titles still fit |
+| `author` | `VARCHAR(120)` | `NOT NULL` | author name |
+| `genre` | `VARCHAR(30)` | `NOT NULL` | the genre shown on the card and used by the filter |
+| `price` | `NUMERIC(6,2)` | `NOT NULL`, `CHECK (price > 0)` | money with two decimals, never zero or negative |
+| `cover` | `VARCHAR(200)` | `NOT NULL` | path to the picture, e.g. `covers/dune.jpg` |
+| `format` | `VARCHAR(20)` | `NOT NULL`, `CHECK (format IN ('Paperback','Hardcover'))` | only two real formats |
+| `created_at` | `TIMESTAMP` | `NOT NULL DEFAULT NOW()` | when the book was added |
+
+### `inquiries` — what visitors send from the contact form
+
+| Field | Type | Rules | Why |
+| ----- | ---- | ----- | --- |
+| `id` | `SERIAL` | primary key | automatic number |
+| `first_name` | `VARCHAR(60)` | `NOT NULL`, not empty | shorter than the title, a name is never 200 symbols |
+| `last_name` | `VARCHAR(60)` | `NOT NULL`, not empty | same |
+| `email` | `VARCHAR(120)` | `NOT NULL`, `CHECK (email LIKE '%@%.%')` | must look like an e-mail |
+| `phone` | `VARCHAR(30)` | `NOT NULL`, not empty | keeps `+`, spaces and brackets as typed |
+| `subject` | `VARCHAR(40)` | `NOT NULL`, not empty | one of the eight subjects of the form |
+| `message` | `TEXT` | `NOT NULL`, `CHECK (char_length(message) BETWEEN 20 AND 300)` | long text, the same limits as the form |
+| `created_at` | `TIMESTAMP` | `NOT NULL DEFAULT NOW()` | when it was sent, the admin page sorts by it |
+
+---
+
+## Project structure
+
+```
+.
+├── public/                 the website — the only folder the server exposes
+│   ├── index.html  catalog.html  about_us.html  contacts.html  basket.html
+│   ├── admin.html          not in the public menu
+│   ├── css/input.css       Tailwind source; output.css is the built file
+│   ├── js/                 common, theme, catalog, cart, basket, modal, contacts, admin…
+│   ├── covers/  photos/  library.jpg
+├── server/
+│   ├── index.js            express, JSON parsing, static files, error handler
+│   ├── db.js               one pg pool, settings from .env
+│   └── routes/items.js  routes/requests.js
+├── database/schema.sql  database/seed.sql
+├── docs/presentation.pdf   4–6 slides for the pitch
+├── .env.example  .gitignore  package.json  README.md
 ```
 
-## Midterm 2 features
-
-Vanilla JavaScript only, one file per page, all loaded with `defer` in `<head>`.
-Two features per member (some took three).
-
-| Feature | Owner | File | Page |
-| ------- | ----- | ---- | ---- |
-| **R1** · burger menu | Alen | `js/common.js` | every page |
-| **R2** · light / dark theme, saved in `localStorage` | Alen | `js/theme.js`, `css/input.css` | every page |
-| **R3** · cards from data, search, genre filter | Talgat | `js/catalog.js`, `data/items.json` | catalog |
-| sort by price / title / author | Talgat | `js/catalog.js` | catalog |
-| **R4** · form validation, live on input | Jamil | `js/contacts.js` | contacts |
-| character counter for the message (300) | Jamil | `js/contacts.js` | contacts |
-| cart with a counter in the header | Eldar | `js/cart.js`, `js/data.js` | every page |
-| order calculator (quantity, shipping rule) | Eldar | `js/basket.js` | basket |
-| modal window: checkout confirmation | Eldar | `js/modal.js` | basket |
-| modal window: book details | Eldar | `js/book-modal.js` | catalog |
-| stats counter animation | Kamilla | `ab.js` | about us |
-| countdown timer to a date | Kamilla | `ab.js` | about us |
-| back-to-top arrow | Kamilla | `js/scroll-top.js` | every page |
-
-R3 loads its data with `fetch` from `data/items.json` (with a "Loading…" message and an
-error message). If the page is opened as `file://`, where the browser blocks `fetch`,
-the same books are taken from `js/data.js`, so the catalog still works.
-
-## Design tokens
-
-| Token | Value | Used for |
-| ----- | ----- | -------- |
-| Accent | `amber-600` / `amber-700` on hover | buttons, prices, links, logo tile |
-| Page background | `stone-50` | every page body |
-| Surface | `white` + `border-stone-200` + `shadow-sm` | all cards, header, panels |
-| Text | `stone-800` body, `slate-900` headings, `stone-500` muted | typography |
-| Dark band | `slate-900` | "why us" section, footer |
-| Headings | `font-serif` (Palatino / Georgia stack) | display and section titles |
-
-## No JavaScript
-
-Nothing on this site needs scripts:
-
-* the mobile menu is a checkbox + `peer-checked:flex`;
-* the catalog filter is `:has()` via `group-has-[#filter-classic:checked]:flex`;
-* the basket quantities and totals are static text.
-
-JavaScript (cart logic, filtering, form validation) is the next assignment.
-
-## Images
-
-| Folder | Contents | Used by |
-| ------ | -------- | ------- |
-| `covers/` | 30 book covers, one per catalog title, named after the title slug | catalog, bestsellers, basket |
-| `photos/` | 5 interior photos: bookshelves, coffee corner, children's department, media centre, reading area | home, about us |
-| `library.jpg` | the reading hall photo | home, about us |
-| `books_photos/` | the original 7 covers — no longer referenced | — |
-
-Cover file names follow the book: `covers/the-hobbit.jpg`, `covers/1984.jpg`,
-`covers/harry-potter-and-the-philosophers-stone.jpg`. When you add a title to the
-catalog, drop its cover into `covers/` under the same slug.
-
-Sources: book covers came from the Open Library covers API, the iTunes Store ebook
-catalogue and Google Books; the interior photos came from Wikimedia Commons. They
-are used here for a course project only.
-
-## Notes
-
-* `books_photos/` is superseded by `covers/` and can be deleted.
-* The theme lives in `localStorage` under `flexus-theme` (`'dark'` / `'light'`),
-  the cart under `flexus-cart` (a JSON array of `{ id, qty }`).
-* The dark theme is a set of `body.dark …` rules at the end of `css/input.css`.
-  They sit outside `@layer` on purpose, so they beat the Tailwind utilities.
+`node_modules/` and `.env` are in `.gitignore` and are not in the repository.

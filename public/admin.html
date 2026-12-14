@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Flexus admin dashboard — visitor submissions and the book shelf.">
+    <meta name="robots" content="noindex">
+    <title>Admin — Flexus</title>
+    <link rel="stylesheet" href="./css/output.css">
+    <script src="js/theme.js" defer></script>
+    <script src="js/admin.js" defer></script>
+</head>
+<body class="flex min-h-screen flex-col bg-stone-50 text-stone-800">
+    <script>
+        // runs before anything below is painted, so a dark page never flashes light first
+        document.body.classList.toggle('dark', localStorage.getItem('flexus-theme') === 'dark');
+    </script>
+
+<header class="sticky top-0 z-50 border-b border-stone-200 bg-white/95 backdrop-blur">
+    <div class="site-container flex min-h-20 flex-wrap items-center justify-between gap-4 py-3">
+
+        <a href="index.html" class="flex items-center gap-3" aria-label="Flexus — home">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-600">
+                <svg class="h-5 w-5" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.25m3-14.208A8.967 8.967 0 0118 3.75c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.25m0-14.208v14.25"/>
+                </svg>
+            </span>
+            <span class="font-serif text-xl font-semibold tracking-tight text-slate-900">Flexus</span>
+            <span class="chip">admin</span>
+        </a>
+
+        <div class="flex items-center gap-2">
+            <button type="button" id="theme-toggle"
+                    class="cursor-pointer rounded-lg p-2 text-slate-600 transition hover:bg-stone-100 hover:text-amber-700"
+                    aria-pressed="false" aria-label="Switch to dark theme">
+                <svg class="theme-icon-moon h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+                </svg>
+                <svg class="theme-icon-sun h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3.5"/>
+                    <path stroke-linecap="round" d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>
+                </svg>
+            </button>
+            <a href="index.html" class="btn-outline">Back to site</a>
+        </div>
+
+    </div>
+</header>
+
+<main id="main" class="flex-1">
+
+    <section class="border-b border-stone-200 bg-white">
+        <div class="site-container py-10 sm:py-14">
+            <p class="eyebrow">Admin</p>
+            <h1 class="page-title mt-3">Library dashboard</h1>
+            <p class="mt-3 max-w-2xl text-base leading-7 text-stone-600">
+                Everything visitors sent, the books that are on the shelf, and a form to add a new one.
+                This page is not linked from the public menu.
+            </p>
+        </div>
+    </section>
+
+    <section class="site-container space-y-8 py-10 sm:py-12">
+
+        <p id="admin-message" role="status"
+           class="hidden rounded-lg border px-4 py-3 text-sm leading-6"></p>
+
+        <!-- ---------- 1. visitor submissions ---------- -->
+        <div class="card p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="display-2">Visitor submissions</h2>
+                    <p id="requests-count" class="mt-1 text-sm text-stone-500"></p>
+                </div>
+                <button type="button" id="reload-requests" class="btn-outline">Reload</button>
+            </div>
+
+            <ul id="requests-list" class="mt-5 space-y-3"></ul>
+        </div>
+
+        <!-- ---------- 2. add a book ---------- -->
+        <div class="card p-5 sm:p-6">
+            <h2 class="display-2">Add a book</h2>
+            <p class="mt-1 text-sm text-stone-500">
+                It appears on the catalog page right away and stays after a server restart.
+            </p>
+
+            <form id="add-book-form" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2" novalidate>
+
+                <div>
+                    <label for="new-title" class="field-label">Title</label>
+                    <input type="text" id="new-title" name="title" required class="field"
+                           placeholder="The Silmarillion">
+                </div>
+
+                <div>
+                    <label for="new-author" class="field-label">Author</label>
+                    <input type="text" id="new-author" name="author" required class="field"
+                           placeholder="J.R.R. Tolkien">
+                </div>
+
+                <div>
+                    <label for="new-genre" class="field-label">Genre</label>
+                    <select id="new-genre" name="genre" class="field cursor-pointer">
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Classic">Classic</option>
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Horror">Horror</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="new-format" class="field-label">Format</label>
+                    <select id="new-format" name="format" class="field cursor-pointer">
+                        <option value="Paperback">Paperback</option>
+                        <option value="Hardcover">Hardcover</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="new-price" class="field-label">Price</label>
+                    <input type="number" id="new-price" name="price" step="0.01" min="0.01" value="14.99"
+                           required class="field">
+                </div>
+
+                <div>
+                    <label for="new-cover" class="field-label">Cover</label>
+                    <input type="text" id="new-cover" name="cover" value="covers/the-hobbit.jpg"
+                           class="field" aria-describedby="new-cover-hint">
+                </div>
+
+                <div class="sm:col-span-2">
+                    <p id="new-cover-hint" class="mb-3 text-xs text-stone-500">
+                        File name inside <code>covers/</code>, for example <code>covers/dune.jpg</code>.
+                    </p>
+                    <button type="submit" class="btn-primary">Add book</button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- ---------- 3. the shelf ---------- -->
+        <div class="card p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="display-2">Books on the shelf</h2>
+                <p id="books-count" class="text-sm text-stone-500"></p>
+            </div>
+
+            <ul id="books-list" class="mt-3 divide-y divide-stone-200"></ul>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="mt-auto bg-slate-900 text-slate-400">
+    <div class="site-container flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; 1954&ndash;2025 Flexus. Admin area.</p>
+        <p>HTML, Tailwind CSS, Express and PostgreSQL.</p>
+    </div>
+</footer>
+
+</body>
+</html>

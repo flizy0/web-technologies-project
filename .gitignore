@@ -1,0 +1,13 @@
+﻿# dependencies: restored with npm install, never committed
+node_modules/
+
+# secrets
+.env
+
+# assignment briefs, not part of the project
+Midterm 2 Project Requirements.pdf
+Final Assesment Project.pdf
+
+# leftovers
+_final.txt
+*.log
