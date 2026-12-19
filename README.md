@@ -163,6 +163,34 @@ Two tables, created by `database/schema.sql` and filled by `database/seed.sql`.
 
 ---
 
+## Deploy it online, free (Render + Neon)
+
+The project needs a real server and a database, so GitHub Pages is not enough
+(it only serves static files). Both services below are free and need no card.
+
+1. **Database — Neon** (<https://neon.tech>)
+   * sign in with GitHub → **New project** → copy the connection string
+     (`postgresql://…?sslmode=require`);
+   * create the tables once, from your computer:
+
+     ```bash
+     psql "<Neon connection string>" -f database/schema.sql
+     psql "<Neon connection string>" -f database/seed.sql
+     ```
+
+2. **Server — Render** (<https://render.com>)
+   * sign in with GitHub → **New** → **Web Service** → pick this repository;
+   * Runtime **Node**, Build Command `npm install`, Start Command `npm start`,
+     Instance type **Free**;
+   * **Environment** → add `DATABASE_URL` = the Neon connection string.
+
+3. After the first deploy the site is at `https://<name>.onrender.com`.
+
+The free Render service sleeps after 15 minutes without visitors: the first
+request after that takes up to a minute to wake it up.
+
+---
+
 ## Project structure
 
 ```
